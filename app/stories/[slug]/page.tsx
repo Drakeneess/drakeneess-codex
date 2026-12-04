@@ -3,7 +3,9 @@ import Link from "next/link";
 import { CodexReturnLink } from "@/components/layout/CodexReturnLink";
 import { notFound } from "next/navigation";
 import { getStoryBySlug } from "@/lib/stories";
-import { getThemeDefinition } from "@/lib/theme-registry";
+import "@/styles/components/story-profile.css";
+import "@/styles/components/custom-story.css";
+import "@/styles/components/codex-brand.css";
 import {
   getStoryTextureClass,
   getStoryVisualStyle,
@@ -14,7 +16,6 @@ import {
 import {
   buildCustomStoryLayoutDocument,
 } from "@/lib/story-layout-document";
-import { StoryThemeScope } from "@/components/layout/ThemeRuntime";
 import { CustomStoryLayoutFrame } from "@/components/story/CustomStoryLayoutFrame";
 import { StoryPresentation } from "@/components/story/presentations/StoryPresentation";
 
@@ -122,7 +123,6 @@ export default async function StoryPage({ params }: StoryPageProps) {
     notFound();
   }
 
-  const theme = getThemeDefinition(story.theme.id);
 
   let customDocument: string | null = null;
 
@@ -141,12 +141,11 @@ export default async function StoryPage({ params }: StoryPageProps) {
   if (customDocument) {
     return (
       <>
-        <StoryThemeScope themeKey={story.theme.id} />
 
-        <main className={`${theme.pageClass} story-page custom-story-layout-host`}>
+        <main className="custom-story-layout-host">
           <CodexReturnLink
             variant="floating"
-            style={getStoryVisualStyle(story.theme.id, story.visuals)}
+            style={getStoryVisualStyle(story.visuals)}
           />
           <CustomStoryLayoutFrame
             title={`${story.title} — presentación personalizada`}
@@ -157,18 +156,18 @@ export default async function StoryPage({ params }: StoryPageProps) {
     );
   }
 
-  const visualStyle = getStoryVisualStyle(story.theme.id, story.visuals);
+  const visualStyle = getStoryVisualStyle(story.visuals);
   const textureClass = getStoryTextureClass(story.visuals.textureKey);
 
   return (
     <>
-      <StoryThemeScope themeKey={story.theme.id} />
 
       <main
-        className={`${theme.pageClass} story-page story-visual-scope ${textureClass} px-6 py-20`}
+        className={`story-page story-visual-scope ${textureClass} px-6 py-12`}
         style={visualStyle}
       >
         <section className="mx-auto max-w-5xl">
+          <div className="mb-8"><CodexReturnLink variant="reader" /></div>
           <StoryPresentation story={story} />
 
           <section className="mt-12">

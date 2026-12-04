@@ -94,7 +94,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
         nodes.push(
           <code
             key={`${keyPrefix}-code-${part++}`}
-            className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.9em] text-[#E8E2D6]"
+            className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.9em] text-[var(--story-text)]"
           >
             {rest.slice(1, end)}
           </code>,
@@ -144,7 +144,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
           <a
             key={`${keyPrefix}-link-${part++}`}
             href={href}
-            className="text-[#C7A76C] underline decoration-[#C7A76C]/40 underline-offset-4"
+            className="text-[var(--story-accent-soft)] underline decoration-[var(--story-accent-soft)]/40 underline-offset-4"
             rel={href.startsWith("http") ? "noreferrer" : undefined}
           >
             {renderInline(label, `${keyPrefix}-link-inner-${part}`)}
@@ -304,19 +304,19 @@ function renderBlocks(lines: string[], keyPrefix = "remote-mdx"): ReactNode[] {
 
       if (marker.length === 1) {
         nodes.push(
-          <h1 key={`${keyPrefix}-h1-${block++}`} className="mb-8 mt-10 text-4xl font-bold text-[#E8E2D6] md:text-5xl">
+          <h1 key={`${keyPrefix}-h1-${block++}`} className="mb-8 mt-10 text-4xl font-bold text-[var(--story-text)] md:text-5xl">
             {children}
           </h1>,
         );
       } else if (marker.length === 2) {
         nodes.push(
-          <h2 key={`${keyPrefix}-h2-${block++}`} className="mb-4 mt-10 text-3xl font-semibold text-[#E8E2D6]">
+          <h2 key={`${keyPrefix}-h2-${block++}`} className="mb-4 mt-10 text-3xl font-semibold text-[var(--story-text)]">
             {children}
           </h2>,
         );
       } else {
         nodes.push(
-          <h3 key={`${keyPrefix}-h3-${block++}`} className="mb-3 mt-8 text-2xl font-semibold text-[#E8E2D6]">
+          <h3 key={`${keyPrefix}-h3-${block++}`} className="mb-3 mt-8 text-2xl font-semibold text-[var(--story-text)]">
             {children}
           </h3>,
         );
@@ -336,7 +336,7 @@ function renderBlocks(lines: string[], keyPrefix = "remote-mdx"): ReactNode[] {
       nodes.push(
         <blockquote
           key={`${keyPrefix}-quote-${block++}`}
-          className="my-6 border-l-2 border-[#C7A76C]/50 pl-5 italic text-[#CFC7B8]"
+          className="my-6 border-l-2 border-[var(--story-accent-soft)]/50 pl-5 italic text-[var(--story-text)]"
         >
           {renderInline(quote.join(" "), `${keyPrefix}-quote-inner-${block}`)}
         </blockquote>,
@@ -352,7 +352,7 @@ function renderBlocks(lines: string[], keyPrefix = "remote-mdx"): ReactNode[] {
       }
 
       nodes.push(
-        <ul key={`${keyPrefix}-ul-${block++}`} className="my-5 list-disc space-y-2 pl-6 text-[#D8D0C1]">
+        <ul key={`${keyPrefix}-ul-${block++}`} className="my-5 list-disc space-y-2 pl-6 text-[var(--story-text)]">
           {items.map((item, itemIndex) => (
             <li key={`${keyPrefix}-ul-${block}-item-${itemIndex}`}>
               {renderInline(item, `${keyPrefix}-ul-${block}-inline-${itemIndex}`)}
@@ -371,7 +371,7 @@ function renderBlocks(lines: string[], keyPrefix = "remote-mdx"): ReactNode[] {
       }
 
       nodes.push(
-        <ol key={`${keyPrefix}-ol-${block++}`} className="my-5 list-decimal space-y-2 pl-6 text-[#D8D0C1]">
+        <ol key={`${keyPrefix}-ol-${block++}`} className="my-5 list-decimal space-y-2 pl-6 text-[var(--story-text)]">
           {items.map((item, itemIndex) => (
             <li key={`${keyPrefix}-ol-${block}-item-${itemIndex}`}>
               {renderInline(item, `${keyPrefix}-ol-${block}-inline-${itemIndex}`)}
@@ -391,7 +391,7 @@ function renderBlocks(lines: string[], keyPrefix = "remote-mdx"): ReactNode[] {
     }
 
     nodes.push(
-      <p key={`${keyPrefix}-p-${block++}`} className="my-5 leading-8 text-[#D8D0C1]">
+      <p key={`${keyPrefix}-p-${block++}`} className="my-5 leading-8 text-[var(--story-text)]">
         {renderInline(paragraph.join(" "), `${keyPrefix}-p-inline-${block}`)}
       </p>,
     );

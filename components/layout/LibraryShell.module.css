@@ -1,0 +1,15 @@
+.shell { min-height:100dvh; display:flex; flex-direction:column; background:radial-gradient(ellipse at 50% 0%,#27131e 0%,transparent 36rem),var(--codex-black); }
+.shell > main { flex:1; min-width:0; }
+.header { position:relative; z-index:2; border-bottom:1px solid var(--codex-line); background:#0d0b10; }
+.nav { max-width:84rem; margin:auto; padding:1rem clamp(1rem,4vw,3rem); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+.brand { display:flex; align-items:center; gap:.8rem; color:var(--codex-platinum); font:600 clamp(1rem,2vw,1.4rem) Georgia,serif; }
+.sigil { width:2.7rem;height:2.7rem;display:grid;place-items:center;border:1px solid var(--codex-wine-soft);border-radius:50%;font:1.5rem Georgia,serif; }
+.navlinks { display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.3rem; }
+.navlinks a { font-size:.8rem;letter-spacing:.06em;color:var(--codex-muted);padding:.6rem 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s; }
+.navlinks a:hover,.navlinks a[aria-current="page"] { color:var(--codex-platinum);border-color:var(--codex-wine-bright); }
+.footer { margin-top:auto;border-top:1px solid var(--codex-line); background:#0b090e;padding:2.5rem clamp(1rem,4vw,3rem); }
+.footerInner { max-width:84rem;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;align-items:end; }
+.footerLabel { color:var(--codex-muted);font-size:.8rem;line-height:1.7;max-width:30rem; }
+.footerTitle { font:1.7rem Georgia,serif;color:var(--codex-platinum);margin-bottom:.5rem; }
+@media(max-width:520px){.navlinks{width:100%;gap:.25rem 1rem}.navlinks a{font-size:.75rem}.footerInner{align-items:start}}
+@media(prefers-reduced-motion:reduce){.navlinks a{transition:none}}

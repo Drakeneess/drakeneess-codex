@@ -15,6 +15,9 @@ export interface PublicStoryAssets {
 }
 
 export interface PublicStoryVisuals {
+  text?: string | null;
+  muted?: string | null;
+  cardDesign?: unknown;
   accent: string | null;
   accentSoft: string | null;
   background: string | null;

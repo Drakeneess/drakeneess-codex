@@ -236,6 +236,7 @@ async function requestPublicJson(
 
   try {
     response = await fetch(url, {
+      signal: AbortSignal.timeout(10000),
       headers: {
         Accept: "application/json",
       },
@@ -268,8 +269,7 @@ export async function getStories(): Promise<PublicStorySummary[]> {
 
   if (
     !isRecord(payload) ||
-    !Array.isArray(payload.stories) ||
-    !payload.stories.every(isStorySummary)
+    !Array.isArray(payload.stories)
   ) {
     throw new PublicCodexResponseError(
       `${getApiBaseUrl()}/api/public/stories`,
@@ -277,7 +277,10 @@ export async function getStories(): Promise<PublicStorySummary[]> {
     );
   }
 
-  return payload.stories;
+  const valid = payload.stories.filter(isStorySummary);
+  if (valid.length !== payload.stories.length) console.error('[codex] Invalid catalog records omitted.');
+  if (valid.length === 0 && payload.stories.length > 0) throw new PublicCodexResponseError(`${getApiBaseUrl()}/api/public/stories`, 'No valid catalog records.');
+  return valid;
 }
 
 export async function getStoryBySlug(

@@ -61,13 +61,13 @@ export interface StorySummary {
   profile: StoryProfile;
   assets: StoryAssets;
   visuals: StoryVisuals;
-  layout: StoryCustomLayout;
   chapterCount: number;
   publishedAt: string;
   updatedAt: string;
 }
 
 export interface Story extends StorySummary {
+  layout: StoryCustomLayout;
   chapters: StoryChapter[];
 }
 
@@ -87,7 +87,6 @@ function mapStorySummary(story: PublicStorySummary): StorySummary {
     profile: normalizeStoryProfile(story.profile),
     assets: normalizeStoryAssets(story.assets),
     visuals: normalizeStoryVisuals(story.visuals),
-    layout: normalizeStoryCustomLayout(story.layout),
     chapterCount:
       typeof story.chapterCount === "number"
         ? story.chapterCount
@@ -117,6 +116,7 @@ function mapChapter(chapter: PublicChapter): StoryChapterContent {
 function mapStory(story: PublicStory): Story {
   return {
     ...mapStorySummary(story),
+    layout: normalizeStoryCustomLayout(story.layout),
     chapterCount: story.chapters.length,
     chapters: story.chapters.map(mapChapterSummary),
   };

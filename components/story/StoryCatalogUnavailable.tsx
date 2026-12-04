@@ -1,6 +1,6 @@
 export function StoryCatalogUnavailable() {
   return (
-    <div className="codex-offline-folio px-7 py-10 md:px-10 md:py-12">
+    <div className="rounded-lg border border-white/15 bg-[#141017] p-6 px-7 py-10 md:px-10 md:py-12">
       <div className="relative z-10 grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
         <div
           className="codex-serif grid h-20 w-20 place-items-center border border-[#8A2A45]/45 text-3xl text-[#D8D5CF]/70"

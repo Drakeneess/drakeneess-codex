@@ -21,7 +21,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Test custom layout fallback
         run: npm run test:layout
@@ -29,7 +29,24 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          CODEX_API_URL: https://thedarkestadvance-production.up.railway.app
+          CODEX_API_URL: http://127.0.0.1:3101
 
       - name: Lint
         run: npm run lint
+
+      - name: Install browser test runtime
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+
+      - name: Test browser navigation and visual isolation
+        run: node tests/browser-smoke.mjs
+        env:
+          CODEX_API_URL: http://127.0.0.1:3101
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-browser-screenshots
+          path: test-results/
