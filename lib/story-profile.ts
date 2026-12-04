@@ -348,3 +348,11 @@ export function getStoryStatusLabel(status: StoryStatus) {
 export function usesArchiveCardFallback(visuals: StoryVisuals): boolean {
   return !visuals.cardDesign && ![visuals.accent,visuals.accentSoft,visuals.background,visuals.panel,visuals.text,visuals.muted,visuals.displayFontKey,visuals.bodyFontKey,visuals.ornamentKey,visuals.textureKey].some(Boolean);
 }
+
+/** Catalog-only defaults; explicit Writer colors and neutral reader defaults stay intact. */
+export function getStoryCardVisualStyle(visuals: StoryVisuals): StoryVisualStyle {
+  const style = getStoryVisualStyle(visuals);
+  if (!resolveSafeHexColor(visuals.background)) style["--story-bg"] = "#08080b";
+  if (!resolveSafeHexColor(visuals.panel)) style["--story-panel"] = "#101014";
+  return style;
+}

@@ -25,3 +25,5 @@ The supplied six-path Darkest Advance rune replaces the typographic D across Cod
 
 ## Catalog bookplates
 Undesigned story cards use a compact institutional oxblood bookplate with actual cover/hero art when available, otherwise a Gothic engraved title initial. This fallback is catalog-only and applies only when there is no explicit Writer card design or visual override. Missing descriptions are not filled with invented text. The surrounding redundant frames are removed; Writer cards retain their own borders, radius, grid, typography and colors. Neutral reader and landing defaults remain unchanged.
+
+Card contrast refinement: black obsidian surfaces, neutral silver edge highlights, and restrained oxblood spine marks contrast against the surrounding wine library. Unspecified Writer card surface colors inherit dark catalog-only defaults; explicit author colors and reader defaults remain unchanged.

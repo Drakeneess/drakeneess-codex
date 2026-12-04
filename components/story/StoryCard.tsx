@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { StorySummary } from "@/lib/stories";
-import { getStoryOrnament, getStoryStatusLabel, getStoryVisualStyle, normalizeStoryCardDesign, usesArchiveCardFallback } from "@/lib/story-profile";
+import { getStoryOrnament, getStoryStatusLabel, getStoryCardVisualStyle, normalizeStoryCardDesign, usesArchiveCardFallback } from "@/lib/story-profile";
 import styles from "./StoryCard.module.css";
 import { ArchiveFallbackCard } from "./ArchiveFallbackCard";
 import { StoryCardGridView } from "./StoryCardGridView";
@@ -10,7 +10,7 @@ export function StoryCard({story}:{story:StorySummary}){
  if(usesArchiveCardFallback(story.visuals))return <ArchiveFallbackCard story={story}/>;
  const design=normalizeStoryCardDesign(story.visuals.cardDesign);
  const image=design.image==="hero"?story.assets.heroImageUrl:design.image==="cover"?story.assets.coverImageUrl:null;
- const style:CardStyle={...getStoryVisualStyle(story.visuals),"--card-radius":design.radius+"px","--card-image-opacity":design.imageOpacity,"--card-align":design.alignment};
+ const style:CardStyle={...getStoryCardVisualStyle(story.visuals),"--card-radius":design.radius+"px","--card-image-opacity":design.imageOpacity,"--card-align":design.alignment};
  const ornament=getStoryOrnament(story.visuals.ornamentKey);
  return <article className={styles.host}><Link href={`/stories/${encodeURIComponent(story.slug)}`} aria-label={`Abrir ${story.title}`} className={`${styles.card} ${styles[design.composition]}`} data-card-origin="writer" data-has-image={Boolean(image)} data-texture={story.visuals.textureKey??"none"} style={style}>
  {design.composition==="custom"&&design.grid?<StoryCardGridView grid={design.grid} imageOpacity={design.imageOpacity} values={{art:image??undefined,logo:design.showLogo?story.assets.logoImageUrl??undefined:undefined,title:story.title,subtitle:story.profile.subtitle,description:design.showDescription?story.description:undefined,metadata:design.showMetadata?[getStoryStatusLabel(story.profile.status),story.profile.authorName,story.chapterCount+" capítulos"].filter(Boolean).join(" · "):undefined,genres:design.showMetadata?story.profile.genres.join(" · "):undefined,action:design.actionLabel+" →",ornament:ornament||undefined}}/>:<>
