@@ -16,6 +16,7 @@ if(path==="/api/public/stories")data={stories:[story,other,bare]};
 else if(path==="/api/public/stories/fixture")data={story:{...story,chapters:[chapter]}};
 else if(path==="/api/public/stories/bare")data={story:{...bare,chapters:[]}};
 else if(path==="/api/public/stories/custom")data={story:{...other,chapters:[chapter],layout:{mode:"custom",html:"<main><h1>{{story.title}}</h1>{{chapters}}</main>",css:"body { background:#351421; color:white; }"}}};
+else if(path==="/api/public/stories/archive-reader/chapters/one")data={story:{...bare,slug:"archive-reader",chapterCount:1},chapter:{...chapter,content:Array.from({length:160},(_,i)=>"Párrafo "+i+" de lectura.").join("\n\n")}};
 else if(path==="/api/public/stories/fixture/chapters/one"||path==="/api/public/stories/custom/chapters/one")data={story:path.includes("/custom/")?other:story,chapter:{...chapter,content:"# Capítulo uno\n\n"+Array.from({length:160},(_,i)=>"Párrafo "+i+" de lectura.").join("\n\n")}};
 else {res.writeHead(404);res.end("{}");return}
 res.writeHead(200,{"content-type":"application/json"});res.end(JSON.stringify(data))});
@@ -36,11 +37,11 @@ try{
  assert.equal(await page.locator(".story-visual-scope").evaluate(e=>getComputedStyle(e).getPropertyValue("--story-bg").trim()),"#102030");
  assert.ok(await page.getByRole("link",{name:/Comenzar lectura/}).isVisible());assert.ok(await page.locator("[data-chapter-entry]").isVisible());await page.screenshot({path:`test-results/default-story-${viewport.width}.png`,fullPage:true});await page.getByRole("link",{name:/Capítulo 1/}).click();await page.locator(".reader-scroll").waitFor();assert.ok(await page.locator(".reader-codex-sigil [data-codex-rune=mini]").isVisible());
  const scroll=await page.locator(".reader-scroll").evaluate(e=>{e.scrollTop=400;return {height:e.scrollHeight,client:e.clientHeight,top:e.scrollTop}});assert.ok(scroll.height>scroll.client&&scroll.top>0);
- await page.screenshot({path:`test-results/reader-${viewport.width}.png`});
+ assert.equal(await page.locator("[data-reader-identity]").getAttribute("data-reader-identity"),"writer");assert.equal(await page.locator("[data-reader-identity]").evaluate(e=>getComputedStyle(e).getPropertyValue("--story-bg").trim()),"#102030");await page.screenshot({path:`test-results/reader-${viewport.width}.png`});
  await page.getByRole("link",{name:/Volver al inicio/}).click();await page.waitForURL(base+"/");await page.getByRole("heading",{name:"The Darkest Advance — The Codex"}).waitFor();
  await page.getByRole("link",{name:"Abrir Fixture personalizada"}).click();await page.locator("iframe").waitFor();await page.frameLocator("iframe").getByRole("heading",{name:"Fixture personalizada"}).waitFor();
  assert.equal(await page.getByRole("navigation",{name:"Navegación principal"}).count(),0);
- await page.screenshot({path:`test-results/custom-${viewport.width}.png`});await page.frameLocator("iframe").getByRole("link",{name:/Capítulo uno/}).click();await page.locator(".reader-scroll").waitFor();await page.close();
+ await page.screenshot({path:`test-results/custom-${viewport.width}.png`});await page.frameLocator("iframe").getByRole("link",{name:/Capítulo uno/}).click();await page.locator(".reader-scroll").waitFor();await page.goto(base+"/stories/archive-reader/chapters/one");await page.locator("[data-reader-identity=archive]").waitFor();assert.equal(await page.locator(".reader-reading-area").evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(8, 8, 11)");assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));const manuscriptScroll=await page.locator(".reader-scroll").evaluate(e=>{e.scrollTop=400;return {height:e.scrollHeight,client:e.clientHeight,top:e.scrollTop}});assert.ok(manuscriptScroll.height>manuscriptScroll.client&&manuscriptScroll.top>0);await page.screenshot({path:`test-results/archive-reader-${viewport.width}.png`});await page.close();
  }
  console.log("Browser navigation and identity smoke tests passed");
 }finally{await browser?.close();app.kill();api.closeAllConnections();api.close()}

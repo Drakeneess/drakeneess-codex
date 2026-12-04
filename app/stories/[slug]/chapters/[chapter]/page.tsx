@@ -3,7 +3,7 @@ import { getChapterBySlug } from "@/lib/stories";
 import "@/styles/components/story-profile.css";
 import "@/styles/components/reader.css";
 import "@/styles/components/codex-brand.css";
-import { getStoryVisualStyle } from "@/lib/story-profile";
+import { getStoryReaderVisualStyle, usesArchiveLandingIdentity, getStoryTextureClass } from "@/lib/story-profile";
 import { RemoteMdx } from "@/components/mdx/RemoteMdx";
 import { StoryChapterLayout } from "@/components/story/readers/StoryChapterLayout";
 
@@ -24,21 +24,18 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
     notFound();
   }
 
-  const visualStyle = getStoryVisualStyle(
-    result.story.visuals,
-  );
+  const visualStyle = getStoryReaderVisualStyle(result.story.visuals);
 
+  const institutional = usesArchiveLandingIdentity(result.story.visuals);
   return (
-    <>
-
-      <section
-        className="story-page story-visual-scope chapter-reading-page reader-priority-zone px-4 py-4 md:px-6 md:py-6"
+      <main
+        className={`story-page story-visual-scope chapter-reading-page reader-priority-zone ${getStoryTextureClass(result.story.visuals.textureKey)}`}
+        data-reader-identity={institutional?"archive":"writer"} data-reader-width={result.story.visuals.readerWidth}
         style={visualStyle}
       >
         <StoryChapterLayout story={result.story} chapter={result.chapter}>
           <RemoteMdx source={result.chapter.content} />
         </StoryChapterLayout>
-      </section>
-    </>
+      </main>
   );
 }

@@ -371,3 +371,15 @@ export function getStoryLandingVisualStyle(visuals: StoryVisuals): StoryVisualSt
 export function usesArchiveLandingIdentity(visuals: StoryVisuals): boolean {
  return ![visuals.accent,visuals.accentSoft,visuals.background,visuals.panel,visuals.text,visuals.muted,visuals.displayFontKey,visuals.bodyFontKey,visuals.ornamentKey,visuals.textureKey].some(Boolean);
 }
+
+/** Reader-only defaults follow Codex identity without overwriting any authored tokens. */
+export function getStoryReaderVisualStyle(visuals: StoryVisuals): StoryVisualStyle {
+ const style=getStoryLandingVisualStyle(visuals);
+ if(usesArchiveLandingIdentity(visuals)) {
+   style["--story-body-font"]=FONT_REGISTRY.serif;
+   style["--story-display-font"]=FONT_REGISTRY.serif;
+   style["--story-text"]="#eeeae8";
+   style["--story-muted"]="#c1b9bc";
+ }
+ return style;
+}
