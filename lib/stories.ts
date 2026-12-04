@@ -1,3 +1,4 @@
+import {normalizeReaderDesign,type ReaderDesign} from "@/lib/reader-design";
 import "server-only";
 
 import {
@@ -167,6 +168,7 @@ export async function getChapterBySlug(
 ): Promise<{
   story: StorySummary;
   chapter: StoryChapterContent;
+  readerDesign?: ReaderDesign;
 } | null> {
   const result = await getPublicChapterBySlug(storySlug, chapterSlug);
 
@@ -177,5 +179,6 @@ export async function getChapterBySlug(
   return {
     story: mapStorySummary(result.story),
     chapter: mapChapter(result.chapter),
+    ...(result.readerDesign && typeof result.readerDesign==='object'&&!Array.isArray(result.readerDesign)?{readerDesign:normalizeReaderDesign(result.readerDesign)}:{}),
   };
 }

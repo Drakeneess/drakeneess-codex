@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CodexReturnLink } from "@/components/layout/CodexReturnLink";
 import { notFound } from "next/navigation";
 import { getStoryBySlug } from "@/lib/stories";
@@ -9,6 +8,8 @@ import "@/styles/components/codex-brand.css";
 import {
   getStoryTextureClass,
   getStoryVisualStyle,
+  getStoryLandingVisualStyle,
+  usesArchiveLandingIdentity,
 } from "@/lib/story-profile";
 import {
   hasCustomStoryLayout,
@@ -18,6 +19,11 @@ import {
 } from "@/lib/story-layout-document";
 import { CustomStoryLayoutFrame } from "@/components/story/CustomStoryLayoutFrame";
 import { StoryPresentation } from "@/components/story/presentations/StoryPresentation";
+import { StoryChapterIndex } from "@/components/story/presentations/StoryChapterIndex";
+import styles from "@/components/story/presentations/StoryPresentation.module.css";
+import { LibraryShell } from "@/components/layout/LibraryShell";
+import { EngravedRule } from "@/components/home/HeroEngravings";
+import { CODEX_BRAND } from "@/lib/codex-brand";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +41,7 @@ function getStoryDescription(
   return (
     description.trim() ||
     subtitle.trim() ||
-    `${title} en The Drakeneess Codex.`
+    `${title} en ${CODEX_BRAND}.`
   );
 }
 
@@ -47,7 +53,7 @@ export async function generateMetadata({
 
   if (!story) {
     return {
-      title: "Historia no encontrada | The Drakeneess Codex",
+      title: `Historia no encontrada | ${CODEX_BRAND}`,
       robots: {
         index: false,
         follow: false,
@@ -72,7 +78,7 @@ export async function generateMetadata({
   const canonical = `/stories/${story.slug}`;
 
   return {
-    title: `${story.title} | The Drakeneess Codex`,
+    title: `${story.title} | ${CODEX_BRAND}`,
     description,
     alternates: {
       canonical,
@@ -88,7 +94,7 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       url: canonical,
-      siteName: "The Drakeneess Codex",
+      siteName: CODEX_BRAND,
       title: story.title,
       description,
       publishedTime: story.publishedAt,
@@ -156,52 +162,19 @@ export default async function StoryPage({ params }: StoryPageProps) {
     );
   }
 
-  const visualStyle = getStoryVisualStyle(story.visuals);
+  const visualStyle = getStoryLandingVisualStyle(story.visuals);
   const textureClass = getStoryTextureClass(story.visuals.textureKey);
 
-  return (
-    <>
-
-      <main
-        className={`story-page story-visual-scope ${textureClass} px-6 py-12`}
-        style={visualStyle}
-      >
-        <section className="mx-auto max-w-5xl">
-          <div className="mb-8"><CodexReturnLink variant="reader" /></div>
-          <StoryPresentation story={story} />
-
-          <section className="mt-12">
-            <h2 className="story-display-font text-2xl font-semibold text-[var(--story-text)]">
-              Capítulos
-            </h2>
-
-            {story.chapters.length === 0 ? (
-              <p className="story-body-font story-muted mt-4">
-                Aún no hay capítulos publicados en esta sección. El archivo está
-                respirando, que es una forma elegante de decir “todavía no”.
-              </p>
-            ) : (
-              <div className="mt-5 grid gap-4">
-                {story.chapters.map((chapter) => (
-                  <Link
-                    key={chapter.slug}
-                    href={`/stories/${story.slug}/chapters/${chapter.slug}`}
-                    className="block rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition hover:border-[var(--story-accent)] hover:bg-white/[0.06]"
-                  >
-                    <p className="story-accent text-sm">
-                      Capítulo {chapter.number}
-                    </p>
-
-                    <h3 className="story-display-font mt-1 text-xl font-semibold text-[var(--story-text)]">
-                      {chapter.title}
-                    </h3>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </section>
-        </section>
-      </main>
-    </>
+  const institutional = usesArchiveLandingIdentity(story.visuals);
+  const content = (
+    <main className={`story-page story-visual-scope ${textureClass} ${styles.landing}`} style={visualStyle} data-story-presentation="default" data-story-identity={institutional?"archive":"writer"}>
+      <div className={styles.container}>
+        <div className={styles.topline}><CodexReturnLink variant="reader"/><span className={styles.topmark}>THE CODEX <span aria-hidden="true">/</span> ÍNDICE NARRATIVO</span></div>
+        <StoryPresentation story={story}/>
+        <StoryChapterIndex story={story}/>
+        {institutional&&<div className={styles.colophon} aria-hidden="true"><EngravedRule className={styles.colophonRule}/><span>THE DARKEST ADVANCE · THE CODEX</span></div>}
+      </div>
+    </main>
   );
+  return institutional ? <LibraryShell>{content}</LibraryShell> : content;
 }

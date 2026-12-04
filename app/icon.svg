@@ -1,19 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Drakeneess Codex">
-  <defs>
-    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
-      <stop offset="0" stop-color="#251018"/>
-      <stop offset="0.55" stop-color="#0d0b10"/>
-      <stop offset="1" stop-color="#07070a"/>
-    </radialGradient>
-  </defs>
-
-  <circle cx="32" cy="32" r="30" fill="url(#bg)" stroke="#8A2A45" stroke-width="1.5"/>
-  <circle cx="32" cy="32" r="24" fill="none" stroke="#D8D5CF" stroke-opacity="0.34" stroke-width="1"/>
-
-  <rect x="17" y="17" width="30" height="30" fill="none" stroke="#8A2A45" stroke-width="1.5" transform="rotate(45 32 32)"/>
-  <rect x="22.5" y="22.5" width="19" height="19" fill="none" stroke="#D8D5CF" stroke-opacity="0.38" stroke-width="1" transform="rotate(45 32 32)"/>
-
-  <circle cx="32" cy="32" r="8.5" fill="#120b10" stroke="#D8D5CF" stroke-opacity="0.22" stroke-width="1"/>
-
-  <text x="32" y="38" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" fill="#F1E9E0">D</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="The Darkest Advance — The Codex">
+ <rect width="100" height="100" rx="18" fill="#090909"/>
+ <rect x="3" y="3" width="94" height="94" rx="15" fill="none" stroke="#6b323e" stroke-width="2"/>
+ <g fill="#dc2626" transform="translate(5 5) scale(.9)">
+ <path d="M50 10 L55 22 L53 73 L50 89 L47 73 L45 22 Z"/>
+ <path d="M17 43 L39 39 L50 44 L39 48 L28 51 L15 45 Z"/>
+ <path d="M54 38 L63 27 L68 38 Z"/>
+ <path d="M50 44 L82 44 L72 49 L61 50 L50 47 Z"/>
+ <path d="M57 51 L68 64 L61 73 L56 61 Z"/>
+ <path d="M41 82 L50 88 L57 82 L50 97 Z"/>
+ </g>
 </svg>

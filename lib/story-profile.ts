@@ -259,7 +259,7 @@ export function normalizeStoryVisuals(value: unknown): StoryVisuals {
     textureKey: normalizeOptionalText(value.textureKey),
     text: normalizeOptionalText(value.text),
     muted: normalizeOptionalText(value.muted),
-    cardDesign: normalizeStoryCardDesign(value.cardDesign),
+    ...(isRecord(value.cardDesign) ? { cardDesign: normalizeStoryCardDesign(value.cardDesign) } : {}),
     readerWidth: normalizeReaderWidth(value.readerWidth),
   };
 }
@@ -342,4 +342,44 @@ export function getStoryStatusLabel(status: StoryStatus) {
     default:
       return "En publicación";
   }
+}
+
+/** A missing Writer design is not an authored style. Reader defaults remain neutral. */
+export function usesArchiveCardFallback(visuals: StoryVisuals): boolean {
+  return !visuals.cardDesign && usesArchiveLandingIdentity(visuals);
+}
+
+/** Catalog-only defaults; explicit Writer colors and neutral reader defaults stay intact. */
+export function getStoryCardVisualStyle(visuals: StoryVisuals): StoryVisualStyle {
+  const style = getStoryVisualStyle(visuals);
+  if (!resolveSafeHexColor(visuals.background)) style["--story-bg"] = "#08080b";
+  if (!resolveSafeHexColor(visuals.panel)) style["--story-panel"] = "#101014";
+  return style;
+}
+
+/** Default landing only. A story's explicit palette always overrides these institutional defaults. */
+export function getStoryLandingVisualStyle(visuals: StoryVisuals): StoryVisualStyle {
+ const style=getStoryVisualStyle(visuals);
+ if(!resolveSafeHexColor(visuals.background))style["--story-bg"]="#08080b";
+ if(!resolveSafeHexColor(visuals.panel))style["--story-panel"]="#101014";
+ if(!resolveSafeHexColor(visuals.accent))style["--story-accent"]="#812638";
+ if(!resolveSafeHexColor(visuals.accentSoft))style["--story-accent-soft"]="#c1afb4";
+ return style;
+}
+
+/** Card composition and reader width do not define a landing's narrative identity. */
+export function usesArchiveLandingIdentity(visuals: StoryVisuals): boolean {
+ return ![visuals.accent,visuals.accentSoft,visuals.background,visuals.panel,visuals.text,visuals.muted,visuals.displayFontKey,visuals.bodyFontKey,visuals.ornamentKey,visuals.textureKey].some(Boolean);
+}
+
+/** Reader-only defaults follow Codex identity without overwriting any authored tokens. */
+export function getStoryReaderVisualStyle(visuals: StoryVisuals): StoryVisualStyle {
+ const style=getStoryLandingVisualStyle(visuals);
+ if(usesArchiveLandingIdentity(visuals)) {
+   style["--story-body-font"]=FONT_REGISTRY.serif;
+   style["--story-display-font"]=FONT_REGISTRY.serif;
+   style["--story-text"]="#eeeae8";
+   style["--story-muted"]="#c1b9bc";
+ }
+ return style;
 }

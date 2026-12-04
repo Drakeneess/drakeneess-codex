@@ -70,4 +70,5 @@ export interface PublicChapter
 export interface PublicChapterResult {
   story: PublicStorySummary;
   chapter: PublicChapter;
+  readerDesign?: unknown;
 }

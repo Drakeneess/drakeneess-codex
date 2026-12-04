@@ -1,69 +1,44 @@
+import type {ReaderDesign} from "@/lib/reader-design";
 import Link from "next/link";
 import { CodexReturnLink } from "@/components/layout/CodexReturnLink";
-import type {
-  StoryChapter,
-  StorySummary,
-} from "@/lib/stories";
+import { EngravedRule } from "@/components/home/HeroEngravings";
+import { usesArchiveLandingIdentity } from "@/lib/story-profile";
+import type { StoryChapter, StorySummary } from "@/lib/stories";
 
-type DefaultChapterLayoutProps = {
-  story: StorySummary;
-  chapter: StoryChapter;
-  children: React.ReactNode;
-};
+type DefaultChapterLayoutProps={story:StorySummary;chapter:StoryChapter;design?:ReaderDesign;children:React.ReactNode};
 
-export function DefaultChapterLayout({
-  story,
-  chapter,
-  children,
-}: DefaultChapterLayoutProps) {
-  return (
-    <article className="reader-shell mx-auto grid w-full max-w-7xl overflow-hidden">
-      <aside className="reader-rail px-6 py-5 md:px-8 md:py-7">
-        <nav className="reader-local-nav" aria-label="Navegación de lectura">
-          <CodexReturnLink variant="reader" />
-
-          <Link
-            href={`/stories/${story.slug}`}
-            className="reader-story-back"
-          >
-            ← Volver a {story.title}
-          </Link>
-        </nav>
-
-        <div className="reader-rail-meta mt-8">
-          <p className="story-muted text-xs uppercase tracking-[0.42em]">
-            Historia
-          </p>
-          <p className="story-display-font mt-2 text-xl text-[var(--story-text)]">
-            {story.title}
-          </p>
-
-          <div className="reader-rail-rule my-6" />
-
-          <p className="story-muted text-xs uppercase tracking-[0.42em]">
-            Capítulo
-          </p>
-          <p className="mt-2 text-sm uppercase tracking-[0.3em] text-[var(--story-accent-soft)]">
-            {chapter.number}
-          </p>
-        </div>
-      </aside>
-
-      <section className="reader-reading-area min-h-0">
-        <header className="reader-shell-header px-6 py-4 md:px-10 md:py-5">
-          <div className="reader-prose-column w-full">
-            <p className="story-muted text-xs uppercase tracking-[0.38em]">
-              {story.title} / Capítulo {chapter.number}
-            </p>
-          </div>
-        </header>
-
-        <div className="story-reader reader-scroll story-body-font min-h-0 overflow-y-auto px-6 md:px-10">
-          <div className="reader-prose-column w-full pb-10 pt-7 md:pb-12 md:pt-8">
-            {children}
-          </div>
-        </div>
-      </section>
-    </article>
-  );
+export function DefaultChapterLayout({story,chapter,design,children}:DefaultChapterLayoutProps){
+ const institutional=!design&&usesArchiveLandingIdentity(story.visuals);
+ const separator=design?.separator??'inherit';
+ const rule=(className:string)=>separator==='ornate'||(separator==='inherit'&&institutional)?<EngravedRule className={className}/>:separator==='diamond'||separator==='line'?<div className={className+' reader-simple-rule'} data-separator={separator} aria-hidden="true"><span/></div>:null;
+ return <article className="reader-shell mx-auto grid w-full max-w-7xl overflow-hidden">
+   <aside className="reader-rail">
+     <nav className="reader-local-nav" aria-label="Navegación de lectura">
+       <CodexReturnLink variant="reader"/>
+       <Link href={`/stories/${encodeURIComponent(story.slug)}`} className="reader-story-back">← Volver a {story.title}</Link>
+     </nav>
+     <div className="reader-rail-meta">
+       {rule("reader-engraved-rule")}
+       <p className="reader-kicker">Historia</p>
+       <p className="reader-story-title">{story.title}</p>
+       <div className="reader-rail-rule"/>
+       <p className="reader-kicker">Capítulo</p>
+       <p className="reader-chapter-number">{String(chapter.number).padStart(2,"0")}</p>
+       {chapter.title&&<p className="reader-chapter-title">{chapter.title}</p>}
+       {rule("reader-engraved-rule")}
+     </div>
+   </aside>
+   <section className="reader-reading-area min-h-0" aria-label="Lectura del capítulo">
+     <header className="reader-shell-header">
+       <div className="reader-prose-column"><p className="reader-kicker">{story.title} <span aria-hidden="true">/</span> Capítulo {chapter.number}</p>{chapter.title&&<p className="reader-mobile-title">{chapter.title}</p>}</div>
+     </header>
+     <div className="story-reader reader-scroll story-body-font" tabIndex={0} aria-label={`Texto de ${chapter.title || "capítulo "+chapter.number}`}>
+       <div className="reader-prose-column reader-manuscript">
+         {rule("reader-page-rule")}
+         {children}
+         {rule("reader-page-rule reader-end-rule")}
+       </div>
+     </div>
+   </section>
+ </article>;
 }
