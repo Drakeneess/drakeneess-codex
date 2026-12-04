@@ -8,7 +8,7 @@ const profile={subtitle:"A world of its own",authorName:"Test",status:"ongoing",
 const assets={coverImageUrl:null,heroImageUrl:null,logoImageUrl:null};
 const visuals={accent:"#55d6ff",accentSoft:"#aaffff",background:"#102030",panel:"#203040",text:"#fafafa",muted:"#b4c4d4",displayFontKey:"mono",bodyFontKey:"sans",ornamentKey:"none",textureKey:"none",readerWidth:"wide",cardDesign:{composition:"poster",alignment:"center",image:"none",imageOpacity:.7,radius:4,showDescription:true,showMetadata:true,showLogo:false,actionLabel:"Explorar universo"}};
 const story={slug:"fixture",title:"Fixture azul",description:"A published story",themeKey:"fossil",profile,assets,visuals,chapterCount:1,publishedAt:date,updatedAt:date};
-const other={...story,slug:"custom",title:"Fixture personalizada",visuals:{...visuals,background:"#351421",cardDesign:{...visuals.cardDesign,composition:"split"}}};
+const other={...story,slug:"custom",title:"Fixture personalizada",visuals:{...visuals,background:"#351421",cardDesign:{...visuals.cardDesign,composition:"custom",grid:{minHeight:360,gap:8,padding:16,slots:[{key:"title",x:1,y:1,w:12,h:4,size:28,align:"center"},{key:"description",x:1,y:5,w:12,h:5},{key:"action",x:1,y:10,w:12,h:3}]}}}};
 const chapter={slug:"one",title:"Capítulo uno",order:1,publishedAt:date,updatedAt:date};
 const api=createServer((req,res)=>{let data;const path=req.url;
 if(path==="/api/public/stories")data={stories:[story,other]};
@@ -26,16 +26,16 @@ try{
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  const page=await browser.newPage({viewport,reducedMotion:"reduce"});const base="http://127.0.0.1:3100";
  await page.goto(base);await page.getByRole("heading",{name:"The Drakeneess Codex"}).waitFor();await page.screenshot({path:`test-results/home-${viewport.width}.png`,fullPage:true});
- await page.getByRole("link",{name:"Historias",exact:true}).click();await page.getByRole("heading",{name:"Biblioteca de mundos"}).waitFor();
- await page.getByRole("searchbox").fill("Fixture azul");assert.equal(await page.getByRole("link",{name:"Abrir Fixture personalizada"}).count(),0);await page.getByRole("searchbox").fill("");
+ await page.getByRole("link",{name:"Historias",exact:true}).click();await page.waitForURL("**/stories");await page.getByRole("heading",{name:"Biblioteca de mundos"}).waitFor();
+ await page.getByRole("searchbox").fill("Fixture azul");await page.getByRole("link",{name:"Abrir Fixture personalizada"}).waitFor({state:"hidden"});await page.getByRole("searchbox").fill("");await page.getByRole("link",{name:"Abrir Fixture personalizada"}).waitFor();assert.equal(await page.locator("[data-card-slot=title]").count(),1);
  await page.screenshot({path:`test-results/catalog-${viewport.width}.png`,fullPage:true});
- await page.getByRole("link",{name:"Abrir Fixture azul"}).click();await page.getByRole("heading",{name:"Fixture azul"}).waitFor();
- assert.equal(await page.getByRole("navigation",{name:"Navegación principal"}).count(),0);
+ await page.getByRole("link",{name:"Abrir Fixture azul"}).click();await page.waitForURL("**/stories/fixture");await page.locator(".story-visual-scope").waitFor();
+ await page.getByRole("navigation",{name:"Navegación principal"}).waitFor({state:"hidden"});
  assert.equal(await page.locator(".story-visual-scope").evaluate(e=>getComputedStyle(e).getPropertyValue("--story-bg").trim()),"#102030");
  await page.getByRole("link",{name:/Capítulo 1/}).click();await page.locator(".reader-scroll").waitFor();
  const scroll=await page.locator(".reader-scroll").evaluate(e=>{e.scrollTop=400;return {height:e.scrollHeight,client:e.clientHeight,top:e.scrollTop}});assert.ok(scroll.height>scroll.client&&scroll.top>0);
  await page.screenshot({path:`test-results/reader-${viewport.width}.png`});
- await page.getByRole("link",{name:/Volver al inicio/}).click();await page.getByRole("heading",{name:"The Drakeneess Codex"}).waitFor();
+ await page.getByRole("link",{name:/Volver al inicio/}).click();await page.waitForURL(base+"/");await page.getByRole("heading",{name:"The Drakeneess Codex"}).waitFor();
  await page.getByRole("link",{name:"Abrir Fixture personalizada"}).click();await page.locator("iframe").waitFor();await page.frameLocator("iframe").getByRole("heading",{name:"Fixture personalizada"}).waitFor();
  assert.equal(await page.getByRole("navigation",{name:"Navegación principal"}).count(),0);
  await page.screenshot({path:`test-results/custom-${viewport.width}.png`});await page.frameLocator("iframe").getByRole("link",{name:/Capítulo uno/}).click();await page.locator(".reader-scroll").waitFor();await page.close();

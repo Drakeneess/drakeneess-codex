@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { getStoryBySlug } from "@/lib/stories";
 import "@/styles/components/story-profile.css";
 import "@/styles/components/custom-story.css";
-import "@/styles/components/reader.css";
 import "@/styles/components/codex-brand.css";
 import {
   getStoryTextureClass,

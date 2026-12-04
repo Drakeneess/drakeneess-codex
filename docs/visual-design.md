@@ -3,7 +3,7 @@
 The institutional identity belongs to Codex (obsidian, wine, platinum). A story's identity comes only from its published Writer visuals and isolated custom landing. Legacy theme keys are retained for data compatibility, not used by the rendering engine. Unconfigured fields use neutral defaults. No author HTML/CSS is removed.
 
 - Library shell is mounted explicitly by institutional pages.
-- Story cards use a bounded, declarative design with four layouts; no arbitrary CSS or iframes in catalog.
+- Story cards use a bounded, declarative design with four standard layouts and an advanced 12×12 custom grid with individual element position, scale, alignment, color, opacity and layering; no arbitrary CSS or iframes in catalog.
 - Story landing retains the existing sandbox and navigation bridge.
 - All chapters use a shared reader, with explicit scroll containment and published palette.
 - Catalog and chapter payloads exclude landing HTML/CSS.
