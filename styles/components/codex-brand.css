@@ -1,3 +1,4 @@
-.codex-brand-seal{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1}
+.codex-brand-seal{line-height:1;vertical-align:middle;box-sizing:border-box;}
+.codex-brand-seal svg{pointer-events:none;}
 .codex-brand-return{text-decoration:none}
 .codex-brand-return:focus-visible{outline:2px solid var(--story-accent-soft,var(--codex-platinum));outline-offset:4px}

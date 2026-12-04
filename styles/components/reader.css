@@ -48,13 +48,11 @@
   height: 1.7rem;
   flex: 0 0 1.7rem;
   place-items: center;
+  padding: 4px;
+  background: #10070c;
   border: 1px solid color-mix(in srgb, var(--story-accent) 52%, transparent);
   border-radius: 50%;
-  color: var(--story-accent-soft);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.93rem;
   line-height: 1;
-  letter-spacing: 0;
   text-transform: none;
 }
 

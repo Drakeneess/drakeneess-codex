@@ -105,12 +105,10 @@
   height: 30px;
   margin-left: 0.35rem;
   place-items: center;
+  padding: 4px;
+  background: #10070c;
   border: 1px solid color-mix(in srgb, var(--story-accent, #8a2a45) 55%, transparent);
   border-radius: 50%;
-  color: var(--story-accent-soft, #d8d5cf);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.95rem;
-  font-weight: 700;
 }
 
 .custom-story-return-link:hover {

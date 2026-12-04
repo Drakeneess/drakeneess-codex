@@ -7,7 +7,7 @@
 .brandText{display:grid;gap:.15rem;line-height:1.1;}
 .brandText>span{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#bfb6b8;}
 .brandText strong{font-weight:normal;font-size:1.55rem;letter-spacing:.02em;}
-.sigil{flex:none;width:2.8rem;height:3rem;display:grid;place-items:center;border:1px solid #aba6a5;border-radius:40% 40% 50% 50% / 12% 12% 65% 65%;outline:1px solid #6b323e;outline-offset:3px;background:radial-gradient(ellipse,#601525,#240b12 75%);color:#eeebe7;font:1.65rem Georgia,serif;}
+.sigil{flex:none;width:2.8rem;height:3rem;display:grid;place-items:center;border:1px solid #aba6a5;border-radius:40% 40% 50% 50% / 12% 12% 65% 65%;outline:1px solid #6b323e;outline-offset:3px;background:radial-gradient(ellipse,#290b13,#10070c 75%);color:#eeebe7;padding:.32rem;overflow:hidden;}
 .navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.15rem;}
 .navlinks a{position:relative;font:500 .86rem/1.4 Georgia,serif;letter-spacing:.035em;color:#ccc4c5;padding:.65rem .25rem;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;}
 .navlinks a:hover,.navlinks a[aria-current="page"]{color:#fff0f4;border-color:#994655;}

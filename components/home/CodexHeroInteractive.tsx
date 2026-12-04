@@ -11,7 +11,7 @@ export function CodexHeroInteractive({storyCount,archiveAvailable}:{storyCount:s
    <div className={styles.damask} aria-hidden="true"/>
    <HeroEngravings/>
    <div className={styles.heroInner}>
-     <div className={styles.masthead}><span>THE DARKEST ADVANCE</span><span className={styles.editionMark} aria-hidden="true">Ⅾ · Ⅰ</span><span>ARCHIVUM / 01</span></div>
+     <div className={styles.masthead}><span>THE DARKEST ADVANCE</span><span className={styles.editionMark} aria-hidden="true"><CodexSeal className={styles.editionRune}/> · Ⅰ</span><span>ARCHIVUM / 01</span></div>
      <div className={styles.heroContent}>
        <div className={styles.heroCopy}>
          <EngravedRule className={styles.titleFlourish}/>
@@ -24,7 +24,7 @@ export function CodexHeroInteractive({storyCount,archiveAvailable}:{storyCount:s
        <div className={styles.sealStage}>
          <button type="button" className={styles.seal} aria-label={open?"Cerrar registro del archivo":"Abrir registro del archivo"} aria-expanded={open} aria-controls="archive-register" onClick={()=>setOpen(v=>!v)}>
            <HeraldicEngraving/>
-           <CodexSeal className={styles.mark}/>
+           <CodexSeal className={styles.mark} variant="ceremonial"/>
            <span className={styles.sealMotto}>ARCHIVUM</span>
            <span className={styles.sealCaption}>{open?"Cerrar registro":"Abrir registro"}</span>
          </button>
