@@ -11,7 +11,7 @@ export function CodexHeroInteractive({storyCount,archiveAvailable}:{storyCount:s
    <div className={styles.damask} aria-hidden="true"/>
    <HeroEngravings/>
    <div className={styles.heroInner}>
-     <div className={styles.masthead}><span>THE DARKEST ADVANCE</span><span className={styles.editionMark} aria-hidden="true">✦ &nbsp; ❦ &nbsp; ✦</span><span>ARCHIVUM / 01</span></div>
+     <div className={styles.masthead}><span>THE DARKEST ADVANCE</span><span className={styles.editionMark} aria-hidden="true">Ⅾ · Ⅰ</span><span>ARCHIVUM / 01</span></div>
      <div className={styles.heroContent}>
        <div className={styles.heroCopy}>
          <EngravedRule className={styles.titleFlourish}/>
@@ -19,7 +19,7 @@ export function CodexHeroInteractive({storyCount,archiveAvailable}:{storyCount:s
          <h1 id="codex-title" aria-label="The Darkest Advance — The Codex"><span className={styles.titlePrefix}>The Darkest Advance</span> <em><span className={styles.titleArticle}>The </span>Codex</em></h1>
          <EngravedRule className={styles.titleRule}/>
          <p className={styles.intro}>Un archivo vivo de historias, documentos y universos. Cada obra abre una puerta distinta.</p>
-         <div className={styles.actions}><Link className={styles.primary} href="/stories"><span aria-hidden="true">❦</span> Entrar en la biblioteca <span aria-hidden="true">→</span></Link><Link className={styles.textLink} href="/archive">Consultar archivo <span aria-hidden="true">✦</span></Link></div>
+         <div className={styles.actions}><Link className={styles.primary} href="/stories">Entrar en la biblioteca <span aria-hidden="true">→</span></Link><Link className={styles.textLink} href="/archive">Consultar archivo <span aria-hidden="true">→</span></Link></div>
        </div>
        <div className={styles.sealStage}>
          <button type="button" className={styles.seal} aria-label={open?"Cerrar registro del archivo":"Abrir registro del archivo"} aria-expanded={open} aria-controls="archive-register" onClick={()=>setOpen(v=>!v)}>
@@ -31,7 +31,7 @@ export function CodexHeroInteractive({storyCount,archiveAvailable}:{storyCount:s
          <div id="archive-register" className={styles.register} hidden={!open}><span>{archiveAvailable?"Archivo conectado":"Archivo no disponible"}</span><span>{storyCount} obras registradas</span></div>
        </div>
      </div>
-     <div className={styles.masthead}><span>ÍNDICE / COLECCIÓN PÚBLICA</span><span className={styles.editionMark} aria-hidden="true">◆</span><span>{storyCount} OBRAS</span></div>
+     <div className={styles.masthead}><span>ÍNDICE / COLECCIÓN PÚBLICA</span><span className={styles.editionMark} aria-hidden="true">Ⅰ</span><span>{storyCount} OBRAS</span></div>
    </div>
  </section>;
 }

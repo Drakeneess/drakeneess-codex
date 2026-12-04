@@ -17,3 +17,5 @@ The institutional hero uses a dark blackened-wine field (#180710, #300a1c), loca
 
 ## Institutional continuity and branding
 The public library is named The Darkest Advance — The Codex. The hero, navigation, institutional surfaces, catalog toolbar, archive sections and footer share blackened wine, antique platinum engraving, and dark damask. Story entries have an external institutional frame only; the inner Writer card remains unchanged, including custom grid, colors, typography and artwork. All story pages and readers retain their existing scope.
+
+Gothic revival refinement: replace festive-looking foliage, crown and ribbon with pointed arches, architectural tracery, and an engraved stone-like plaque. Institutional metals are neutral aged silver and the wine is a darker oxblood hue. Remove repetitive archive labels from story frames; preserve their Writer content.
