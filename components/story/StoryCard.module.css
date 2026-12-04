@@ -30,3 +30,5 @@
 .card[data-texture="scanlines"] .copy{background-image:repeating-linear-gradient(0deg,transparent 0 5px,#ffffff0a 5px 6px);}
 @container(max-width:320px){.split{display:flex}.split .art{height:8rem;min-height:0;flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+.custom{display:flex;min-height:0;}
