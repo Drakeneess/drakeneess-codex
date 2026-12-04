@@ -10,11 +10,11 @@ export function NarratorSwitch({ nex, verdan }: NarratorSwitchProps) {
         <p className="mb-3 text-xs uppercase tracking-[0.3em] text-[#8FB3D1]">
           Nex
         </p>
-        <p className="text-sm leading-7 text-[#E8E2D6]">{nex}</p>
+        <p className="text-sm leading-7 text-[var(--story-text)]">{nex}</p>
       </article>
 
       <article className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-        <p className="mb-3 text-xs uppercase tracking-[0.3em] text-[#A6A090]">
+        <p className="mb-3 text-xs uppercase tracking-[0.3em] text-[var(--story-muted)]">
           Verdan
         </p>
         <p className="text-sm leading-7 text-[#CFC7B8]">{verdan}</p>

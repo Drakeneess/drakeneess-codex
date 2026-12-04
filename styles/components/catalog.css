@@ -138,3 +138,5 @@
     flex-direction: column;
   }
 }
+
+.story-catalog-search{display:grid;gap:.4rem;color:var(--codex-muted);font-size:.75rem;}.story-catalog-search input{width:100%;padding:.8rem;border:1px solid var(--codex-line);border-radius:.5rem;background:var(--codex-panel);color:var(--codex-text);}.story-catalog-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));}@media(min-width:720px){.story-catalog-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));}}
