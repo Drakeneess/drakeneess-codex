@@ -9,3 +9,6 @@ The institutional identity belongs to Codex (obsidian, wine, platinum). A story'
 - Catalog and chapter payloads exclude landing HTML/CSS.
 - Validate CSS isolation, keyboard navigation, mobile layout, catalog errors and long reading sessions before production.
 - Author-level legacy theme migration: inspect existing works, set explicit Writer colors if needed, then republish. No bulk mutation of author records is performed.
+
+## Institutional hero: Victorian engraving
+Wine is the dominant chromatic field; graphite supports depth and platinum defines legibility. The hero uses static damask, symmetric engraved corners, an ornate heraldic register and editorial typography. Ornamentation is isolated in Home.module.css and decorative SVGs, without pointer tracking, continuous animation or filters. Narrative cards, published palettes and story routes remain independent.
