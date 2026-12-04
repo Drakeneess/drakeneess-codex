@@ -259,7 +259,7 @@ export function normalizeStoryVisuals(value: unknown): StoryVisuals {
     textureKey: normalizeOptionalText(value.textureKey),
     text: normalizeOptionalText(value.text),
     muted: normalizeOptionalText(value.muted),
-    cardDesign: normalizeStoryCardDesign(value.cardDesign),
+    ...(isRecord(value.cardDesign) ? { cardDesign: normalizeStoryCardDesign(value.cardDesign) } : {}),
     readerWidth: normalizeReaderWidth(value.readerWidth),
   };
 }
@@ -342,4 +342,9 @@ export function getStoryStatusLabel(status: StoryStatus) {
     default:
       return "En publicación";
   }
+}
+
+/** A missing Writer design is not an authored style. Reader defaults remain neutral. */
+export function usesArchiveCardFallback(visuals: StoryVisuals): boolean {
+  return !visuals.cardDesign && ![visuals.accent,visuals.accentSoft,visuals.background,visuals.panel,visuals.text,visuals.muted,visuals.displayFontKey,visuals.bodyFontKey,visuals.ornamentKey,visuals.textureKey].some(Boolean);
 }

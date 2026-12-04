@@ -32,3 +32,25 @@
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 
 .custom{display:flex;min-height:0;}
+
+/* Institutional fallback only. Writer composition, palette and radius are untouched. */
+.archiveCard{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);height:100%;min-height:15rem;border:1px solid #77434c;background:linear-gradient(135deg,#2d0d17,#17090f 70%);color:#eee7e5;overflow:hidden;transition:border-color .2s,background .2s;}
+.archiveCard::before{content:"";position:absolute;inset:4px;border:1px solid #98636a55;z-index:2;pointer-events:none;}
+.archiveCard:hover,.archiveCard:focus-visible{border-color:#be858b;background:linear-gradient(135deg,#40101e,#200b12 70%);}
+.archivePlate,.archiveArt{position:relative;min-width:0;overflow:hidden;border-right:1px solid #77434c;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 46%,#501322,#210b14 66%,#10080c);}
+.archivePlate::before{content:"";position:absolute;inset:0;background:url("/ornaments/codex-damask.svg") center/82px 98px;opacity:.12;}
+.bookplate{position:absolute;inset:0;width:100%;height:100%;padding:.45rem;color:#b58a8e;opacity:.58;}
+.archivePlate>span{position:relative;z-index:1;color:#e1c7c7;font:normal clamp(3rem,16cqi,6rem)/1 Georgia,serif;text-shadow:0 2px 0 #19070e,0 4px 12px #10070d;}
+.archiveArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.archiveCopy{display:flex;flex-direction:column;min-width:0;gap:.65rem;padding:1.15rem .95rem 1rem;}
+.archiveMeta{display:flex;align-items:center;gap:.45rem;color:#c7a7aa;font:600 .65rem/1.3 Georgia,serif;letter-spacing:.09em;text-transform:uppercase;}
+.statusMark{width:.36rem;height:.36rem;flex:none;background:#b96672;transform:rotate(45deg);}
+.statusMark[data-status="completed"]{background:#d1b6a4;}.statusMark[data-status="hiatus"]{background:#9c9296;}
+.archiveTitle{overflow-wrap:anywhere;}.archiveTitle h2{font:600 clamp(1.4rem,6.7cqi,2.35rem)/1.06 Georgia,serif;color:#f0e8e7;letter-spacing:-.025em;}
+.archiveSubtitle{color:#c7a7aa;font:italic .9rem/1.3 Georgia,serif;margin-top:.35rem;}
+.archiveDescription{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:#c5b6b9;font:normal .82rem/1.6 system-ui,sans-serif;}
+.archiveGenres{font:.72rem/1.45 Georgia,serif;color:#d1adb0;overflow-wrap:anywhere;}
+.archiveBottom{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.55rem;border-top:1px solid #77434c;padding-top:.7rem;color:#bca9ac;font-size:.68rem;}
+.archiveOpen{font:600 .79rem Georgia,serif;color:#ead2d3;white-space:nowrap;}.archiveOpen span{display:inline-block;margin-left:.25rem;transition:transform .2s;}.archiveCard:hover .archiveOpen span{transform:translateX(3px);}
+@container(max-width:290px){.archiveCard{grid-template-columns:1fr;min-height:0;}.archivePlate,.archiveArt{min-height:8rem;border-right:0;border-bottom:1px solid #77434c;}.archivePlate>span{font-size:3.5rem;}.bookplate{padding:.2rem;}.archiveTitle h2{font-size:1.55rem;}}
+@media(prefers-reduced-motion:reduce){.archiveCard,.archiveOpen span{transition:none}.archiveCard:hover .archiveOpen span{transform:none}}

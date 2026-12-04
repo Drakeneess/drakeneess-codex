@@ -22,3 +22,6 @@ Gothic revival refinement: replace festive-looking foliage, crown and ribbon wit
 
 ## Institutional rune
 The supplied six-path Darkest Advance rune replaces the typographic D across CodexSeal, hero, masthead, navigation, footer, reader returns and favicon. The ceremonial variant adds thin angular engraved metal lines and a red oxblood gradient without changing the original rune paths. The mini variant prioritizes small-size contrast. No narrative palette or custom author asset is modified. No SVG blur or animated filters are used.
+
+## Catalog bookplates
+Undesigned story cards use a compact institutional oxblood bookplate with actual cover/hero art when available, otherwise a Gothic engraved title initial. This fallback is catalog-only and applies only when there is no explicit Writer card design or visual override. Missing descriptions are not filled with invented text. The surrounding redundant frames are removed; Writer cards retain their own borders, radius, grid, typography and colors. Neutral reader and landing defaults remain unchanged.
