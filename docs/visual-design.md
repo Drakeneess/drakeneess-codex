@@ -12,3 +12,5 @@ The institutional identity belongs to Codex (obsidian, wine, platinum). A story'
 
 ## Institutional hero: Victorian engraving
 Wine is the dominant chromatic field; graphite supports depth and platinum defines legibility. The hero uses static damask, symmetric engraved corners, an ornate heraldic register and editorial typography. Ornamentation is isolated in Home.module.css and decorative SVGs, without pointer tracking, continuous animation or filters. Narrative cards, published palettes and story routes remain independent.
+
+The institutional hero uses a dark blackened-wine field (#180710, #300a1c), localized wine highlights (#65132f), antique platinum engravings and a visible damask. Avoid large bright crimson fields and warm gold; retain the ornamental density and readable foreground contrast.

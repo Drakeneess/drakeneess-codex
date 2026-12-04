@@ -31,19 +31,19 @@ export function EngravedRule({className=""}:{className?:string}){
 export function HeraldicEngraving(){
  return <svg className={styles.heraldry} viewBox="0 0 440 490" aria-hidden="true" fill="none">
  <defs>
-   <radialGradient id="medallion"><stop stopColor="#ad294d"/><stop offset=".6" stopColor="#66132d"/><stop offset="1" stopColor="#290b17"/></radialGradient>
-   <linearGradient id="silverLine" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f3e5d2"/><stop offset=".5" stopColor="#b49a94"/><stop offset="1" stopColor="#ebd3b9"/></linearGradient>
+   <radialGradient id="medallion"><stop stopColor="#812044"/><stop offset=".6" stopColor="#430c26"/><stop offset="1" stopColor="#160711"/></radialGradient>
+   <linearGradient id="silverLine" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#e2d6dd"/><stop offset=".5" stopColor="#7f6778"/><stop offset="1" stopColor="#c3b0be"/></linearGradient>
  </defs>
  <g stroke="currentColor" strokeWidth=".75" opacity=".56">
    <ellipse cx="220" cy="241" rx="164" ry="188"/><ellipse cx="220" cy="241" rx="156" ry="180" strokeDasharray="2 5"/>
    <ellipse cx="220" cy="241" rx="145" ry="168"/>
    {Array.from({length:48},(_,i)=><path key={i} transform={`rotate(${i*7.5} 220 241)`} d="M220 53V65"/>)}
  </g>
- <g color="#d8b39d" opacity=".9"><Acanthus transform="translate(27 147) rotate(-30 55 55) scale(1.12)"/><Acanthus transform="translate(413 147) scale(-1 1) rotate(-30 55 55) scale(1.12)"/><Acanthus transform="translate(17 356) rotate(-75 55 55) scale(1.13)"/><Acanthus transform="translate(423 356) scale(-1 1) rotate(-75 55 55) scale(1.13)"/></g>
+ <g color="#a88f9f" opacity=".9"><Acanthus transform="translate(27 147) rotate(-30 55 55) scale(1.12)"/><Acanthus transform="translate(413 147) scale(-1 1) rotate(-30 55 55) scale(1.12)"/><Acanthus transform="translate(17 356) rotate(-75 55 55) scale(1.13)"/><Acanthus transform="translate(423 356) scale(-1 1) rotate(-75 55 55) scale(1.13)"/></g>
  <g fill="none" stroke="currentColor" strokeWidth="1.2">
    <path d="M84 355C37 312 39 222 64 176C83 141 110 131 129 110M356 355C403 312 401 222 376 176C357 141 330 131 311 110"/>
    {Array.from({length:8},(_,i)=>{const y=174+i*20,x=67-13*Math.sin(i/7*Math.PI);return <g key={i}><path d={`M${x} ${y}q-23 -18 -25 -40q22 12 25 40q21 -11 31 -34q-26 7 -31 34`} /><path transform="translate(440 0) scale(-1 1)" d={`M${x} ${y}q-23 -18 -25 -40q22 12 25 40q21 -11 31 -34q-26 7 -31 34`}/></g>})}
-   <path d="M152 98Q220 70 288 98L275 110Q220 90 165 110ZM164 92L154 58L182 76L197 43L220 68L243 43L258 76L286 58L276 92M220 24V43M212 32H228" fill="#51132a" stroke="#dfc2ae" strokeWidth="1.5"/>
+   <path d="M152 98Q220 70 288 98L275 110Q220 90 165 110ZM164 92L154 58L182 76L197 43L220 68L243 43L258 76L286 58L276 92M220 24V43M212 32H228" fill="#350b21" stroke="#baa6b3" strokeWidth="1.5"/>
    <path d="M153 97Q220 85 287 97M171 87L181 80M259 80L269 87M207 81L220 73L233 81L220 89Z"/>
    <circle cx="154" cy="57" r="3" fill="currentColor"/><circle cx="197" cy="43" r="3" fill="currentColor"/><circle cx="243" cy="43" r="3" fill="currentColor"/><circle cx="286" cy="57" r="3" fill="currentColor"/>
  </g>
@@ -55,8 +55,8 @@ export function HeraldicEngraving(){
  <g stroke="currentColor" strokeWidth=".8" opacity=".35">
    <path d="M151 202V308M157 197V313M163 191V319M289 202V308M283 197V313M277 191V319"/>
  </g>
- <path d="M92 389Q220 428 348 389L333 425Q220 462 107 425Z" fill="#501329" stroke="#d4b6a3" strokeWidth="1.25"/>
- <path d="M92 389L65 400L85 415L72 437L108 425M348 389L375 400L355 415L368 437L332 425" fill="#350a19" stroke="#caa897"/>
+ <path d="M92 389Q220 428 348 389L333 425Q220 462 107 425Z" fill="#300a1e" stroke="#ae95a5" strokeWidth="1.25"/>
+ <path d="M92 389L65 400L85 415L72 437L108 425M348 389L375 400L355 415L368 437L332 425" fill="#190710" stroke="#9b8192"/>
  <path d="M116 419Q220 449 324 419" stroke="currentColor" strokeOpacity=".6"/>
  <path d="M220 453L227 465L220 477L213 465Z" fill="currentColor"/><path d="M199 465H165M241 465H275" stroke="currentColor"/>
  </svg>;
