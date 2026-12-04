@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import { getChapterBySlug } from "@/lib/stories";
-import { getThemeDefinition } from "@/lib/theme-registry";
+import "@/styles/components/story-profile.css";
+import "@/styles/components/reader.css";
+import "@/styles/components/codex-brand.css";
 import { getStoryVisualStyle } from "@/lib/story-profile";
-import { StoryThemeScope } from "@/components/layout/ThemeRuntime";
 import { RemoteMdx } from "@/components/mdx/RemoteMdx";
 import { StoryChapterLayout } from "@/components/story/readers/StoryChapterLayout";
 
@@ -23,20 +24,16 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
     notFound();
   }
 
-  const theme = getThemeDefinition(result.story.theme.id);
   const visualStyle = getStoryVisualStyle(
     result.story.theme.id,
     result.story.visuals,
   );
-  const readerPriorityClass =
-    theme.chapterLayout === "fossil" ? "" : "reader-priority-zone";
 
   return (
     <>
-      <StoryThemeScope themeKey={result.story.theme.id} />
 
       <section
-        className={`${theme.readerClass} story-page story-visual-scope chapter-reading-page ${readerPriorityClass} px-4 py-4 md:px-6 md:py-6`}
+        className="story-page story-visual-scope chapter-reading-page reader-priority-zone px-4 py-4 md:px-6 md:py-6"
         style={visualStyle}
       >
         <StoryChapterLayout story={result.story} chapter={result.chapter}>
