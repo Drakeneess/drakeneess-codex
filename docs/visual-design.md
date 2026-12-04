@@ -40,3 +40,5 @@ Default unstyled chapters use obsidian manuscript surfaces, a restrained oxblood
 
 ## Writer Reader Design
 Chapter endpoint returns optional effective ReaderDesign only. Structured controls override palette, body font, typography, line width, rail, ornament and drop cap. Custom reader HTML/CSS runs in an isolated no-script iframe, with React portal of the original safe RemoteMdx tree into a single required content slot. Standard reading remains available via an external toggle, including while loading or on missing mount. No manuscript or landing CSS is shared with the custom frame. No site-global overrides.
+
+Reader CSS-only mode: a shared generated template exposes stable reader selectors and visual tokens inside the existing no-script iframe; author CSS does not reach institutional controls or other pages. The normal reader is still available via the outer toggle. Standard mode ignores stored CSS and HTML mode retains its own markup.
