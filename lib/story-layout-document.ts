@@ -121,7 +121,6 @@ function expandPlaceholders(
 
 function getResolvedVisualTokens(story: Story) {
   const resolved = getStoryVisualStyle(
-    story.theme.id,
     story.visuals,
   ) as unknown as Record<
     string,

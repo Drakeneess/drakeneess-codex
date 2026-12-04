@@ -146,7 +146,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
         <main className="custom-story-layout-host">
           <CodexReturnLink
             variant="floating"
-            style={getStoryVisualStyle(story.theme.id, story.visuals)}
+            style={getStoryVisualStyle(story.visuals)}
           />
           <CustomStoryLayoutFrame
             title={`${story.title} — presentación personalizada`}
@@ -157,7 +157,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
     );
   }
 
-  const visualStyle = getStoryVisualStyle(story.theme.id, story.visuals);
+  const visualStyle = getStoryVisualStyle(story.visuals);
   const textureClass = getStoryTextureClass(story.visuals.textureKey);
 
   return (

@@ -25,7 +25,6 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
   }
 
   const visualStyle = getStoryVisualStyle(
-    result.story.theme.id,
     result.story.visuals,
   );
 

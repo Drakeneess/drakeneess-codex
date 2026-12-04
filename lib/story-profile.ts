@@ -254,7 +254,6 @@ function resolveFontFamily(key: string | null) {
 }
 
 export function getStoryVisualStyle(
-  _themeKey: string,
   visuals: StoryVisuals,
 ): StoryVisualStyle {
 

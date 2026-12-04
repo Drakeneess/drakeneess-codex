@@ -7,7 +7,7 @@ type CardStyle = CSSProperties & {"--card-radius":string;"--card-image-opacity":
 export function StoryCard({story}:{story:StorySummary}){
  const design=normalizeStoryCardDesign(story.visuals.cardDesign);
  const image=design.image==="hero"?story.assets.heroImageUrl:design.image==="cover"?story.assets.coverImageUrl:null;
- const style:CardStyle={...getStoryVisualStyle(story.theme.id,story.visuals),"--card-radius":design.radius+"px","--card-image-opacity":design.imageOpacity,"--card-align":design.alignment};
+ const style:CardStyle={...getStoryVisualStyle(story.visuals),"--card-radius":design.radius+"px","--card-image-opacity":design.imageOpacity,"--card-align":design.alignment};
  const ornament=getStoryOrnament(story.visuals.ornamentKey);
  return <article className={styles.host}><Link href={`/stories/${encodeURIComponent(story.slug)}`} aria-label={`Abrir ${story.title}`} className={`${styles.card} ${styles[design.composition]}`} data-has-image={Boolean(image)} data-texture={story.visuals.textureKey??"none"} style={style}>
  {image && <div className={styles.art}><img src={image} alt="" loading="lazy" decoding="async"/></div>}

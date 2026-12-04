@@ -1,0 +1,3 @@
+"use client";
+import Link from "next/link";
+export default function StoryError({reset}:{reset:()=>void}){return <main className="mx-auto max-w-2xl px-6 py-20"><h1 className="codex-serif text-3xl">El archivo no está disponible</h1><p className="mt-4 text-[var(--codex-muted)]">No se pudo cargar la obra. Puedes intentar de nuevo o volver al catálogo.</p><div className="mt-6 flex gap-5"><button onClick={reset} className="rounded border px-4 py-2">Reintentar</button><Link href="/stories" className="self-center underline">Biblioteca</Link></div></main>}

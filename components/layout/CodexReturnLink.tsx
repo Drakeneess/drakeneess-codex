@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { CodexSeal } from "./CodexSeal";
 
 type CodexReturnLinkProps = {
-  variant: "floating" | "reader" | "fossil";
+  variant: "floating" | "reader";
   style?: CSSProperties;
 };
 
@@ -11,9 +11,7 @@ export function CodexReturnLink({ variant, style }: CodexReturnLinkProps) {
   const className =
     variant === "floating"
       ? "custom-story-return-link codex-brand-return"
-      : variant === "reader"
-        ? "reader-codex-home codex-brand-return"
-        : "fossil-reader-back fossil-reader-home codex-brand-return";
+      : "reader-codex-home codex-brand-return";
 
   return (
     <Link
@@ -33,8 +31,8 @@ export function CodexReturnLink({ variant, style }: CodexReturnLinkProps) {
         </>
       ) : (
         <>
-          <CodexSeal className={variant === "reader" ? "reader-codex-sigil" : "codex-return-inline-seal"} />
-          <span>{variant === "reader" ? "Volver al Códice" : "Códice"}</span>
+          <CodexSeal className="reader-codex-sigil" />
+          <span>Volver al Códice</span>
         </>
       )}
     </Link>
