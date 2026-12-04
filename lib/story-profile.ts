@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { getThemeDefinition } from "@/lib/theme-registry";
+
 
 export type StoryStatus = "ongoing" | "completed" | "hiatus";
 export type StoryReaderWidth = "narrow" | "standard" | "wide";
@@ -20,7 +20,39 @@ export interface StoryAssets {
   logoImageUrl: string | null;
 }
 
+export interface StoryCardDesign {
+  composition: "editorial" | "poster" | "split" | "minimal";
+  alignment: "start" | "center" | "end";
+  image: "cover" | "hero" | "none";
+  imageOpacity: number;
+  radius: number;
+  showDescription: boolean;
+  showMetadata: boolean;
+  showLogo: boolean;
+  actionLabel: string;
+}
+
+export function normalizeStoryCardDesign(value: unknown): StoryCardDesign {
+  const v = isRecord(value) ? value : {};
+  const number = (n: unknown, fallback: number, max: number) =>
+    typeof n === "number" && Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : fallback;
+  return {
+    composition: v.composition === "poster" || v.composition === "split" || v.composition === "minimal" ? v.composition : "editorial",
+    alignment: v.alignment === "center" || v.alignment === "end" ? v.alignment : "start",
+    image: v.image === "hero" || v.image === "none" ? v.image : "cover",
+    imageOpacity: number(v.imageOpacity, 0.75, 1),
+    radius: number(v.radius, 12, 40),
+    showDescription: v.showDescription !== false,
+    showMetadata: v.showMetadata !== false,
+    showLogo: v.showLogo !== false,
+    actionLabel: normalizeText(v.actionLabel).slice(0, 60) || "Abrir obra",
+  };
+}
+
 export interface StoryVisuals {
+  text?: string | null;
+  muted?: string | null;
+  cardDesign?: StoryCardDesign;
   accent: string | null;
   accentSoft: string | null;
   background: string | null;
@@ -198,6 +230,9 @@ export function normalizeStoryVisuals(value: unknown): StoryVisuals {
     bodyFontKey: normalizeOptionalText(value.bodyFontKey),
     ornamentKey: normalizeOptionalText(value.ornamentKey),
     textureKey: normalizeOptionalText(value.textureKey),
+    text: normalizeOptionalText(value.text),
+    muted: normalizeOptionalText(value.muted),
+    cardDesign: normalizeStoryCardDesign(value.cardDesign),
     readerWidth: normalizeReaderWidth(value.readerWidth),
   };
 }
@@ -219,18 +254,17 @@ function resolveFontFamily(key: string | null) {
 }
 
 export function getStoryVisualStyle(
-  themeKey: string,
+  _themeKey: string,
   visuals: StoryVisuals,
 ): StoryVisualStyle {
-  const theme = getThemeDefinition(themeKey);
 
   const style: StoryVisualStyle = {
-    "--story-bg": theme.visuals.bg,
-    "--story-panel": theme.visuals.panel,
-    "--story-text": theme.visuals.text,
-    "--story-muted": theme.visuals.muted,
-    "--story-accent": theme.visuals.accent,
-    "--story-accent-soft": theme.visuals.accentSoft,
+    "--story-bg": "#101116",
+    "--story-panel": "#191a20",
+    "--story-text": "#f1f1f1",
+    "--story-muted": "#b5b5bd",
+    "--story-accent": "#a4a6b2",
+    "--story-accent-soft": "#d4d4dc",
     "--story-reader-width": READER_WIDTH_REGISTRY[visuals.readerWidth],
   };
 
@@ -241,6 +275,10 @@ export function getStoryVisualStyle(
   const displayFont = resolveFontFamily(visuals.displayFontKey);
   const bodyFont = resolveFontFamily(visuals.bodyFontKey);
 
+  const text = resolveSafeHexColor(visuals.text ?? null);
+  const muted = resolveSafeHexColor(visuals.muted ?? null);
+  if (text) style["--story-text"] = text;
+  if (muted) style["--story-muted"] = muted;
   if (background) style["--story-bg"] = background;
   if (panel) style["--story-panel"] = panel;
   if (accent) style["--story-accent"] = accent;
