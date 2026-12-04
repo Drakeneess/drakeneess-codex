@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Story } from "@/lib/stories";
-import { getStoryStatusLabel } from "@/lib/story-profile";
+import { EngravedRule, HeroEngravings } from "@/components/home/HeroEngravings";
+import { usesArchiveLandingIdentity, getStoryStatusLabel } from "@/lib/story-profile";
 import styles from "./StoryPresentation.module.css";
 
 function Bookplate({title}:{title:string}){
@@ -18,10 +19,11 @@ function Bookplate({title}:{title:string}){
 
 export function DefaultStoryPresentation({story}:{story:Story}){
  const first=story.chapters[0];
- return <header className={styles.hero}>
+ const institutional=usesArchiveLandingIdentity(story.visuals);
+ return <header className={styles.hero} data-story-folio="">
   {story.assets.heroImageUrl&&<img className={styles.heroImage} src={story.assets.heroImageUrl} alt="" decoding="async"/>}
   <div className={styles.heroShade} aria-hidden="true"/>
-  <div className={styles.frame} aria-hidden="true"/>
+  {institutional?<><div className={styles.folioPattern} aria-hidden="true"/><HeroEngravings/></>:<div className={styles.frame} aria-hidden="true"/>}
   <div className={styles.heroInner}>
    <div className={styles.coverStage}>
     {story.assets.coverImageUrl?<img className={styles.cover} src={story.assets.coverImageUrl} alt={`Portada de ${story.title}`} decoding="async"/>:<Bookplate title={story.title}/>}
@@ -32,7 +34,7 @@ export function DefaultStoryPresentation({story}:{story:Story}){
     <h1>{story.title}</h1>
     {story.profile.subtitle&&<p className={styles.subtitle}>{story.profile.subtitle}</p>}
     {story.profile.authorName&&<p className={styles.author}>Por {story.profile.authorName}</p>}
-    <div className={styles.rule} aria-hidden="true"><span/><i/><span/></div>
+    {institutional?<EngravedRule className={styles.folioRule}/>:<div className={styles.rule} aria-hidden="true"><span/><i/><span/></div>}
     {story.description.trim()&&<p className={styles.description}>{story.description}</p>}
     {story.profile.genres.length>0&&<ul className={styles.genres} aria-label="Géneros">{story.profile.genres.map(genre=><li key={genre}>{genre}</li>)}</ul>}
     {story.profile.tags.length>0&&<p className={styles.tags}>{story.profile.tags.map(tag=><span key={tag}>#{tag}</span>)}</p>}

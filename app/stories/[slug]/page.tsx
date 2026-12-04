@@ -9,6 +9,7 @@ import {
   getStoryTextureClass,
   getStoryVisualStyle,
   getStoryLandingVisualStyle,
+  usesArchiveLandingIdentity,
 } from "@/lib/story-profile";
 import {
   hasCustomStoryLayout,
@@ -20,6 +21,8 @@ import { CustomStoryLayoutFrame } from "@/components/story/CustomStoryLayoutFram
 import { StoryPresentation } from "@/components/story/presentations/StoryPresentation";
 import { StoryChapterIndex } from "@/components/story/presentations/StoryChapterIndex";
 import styles from "@/components/story/presentations/StoryPresentation.module.css";
+import { LibraryShell } from "@/components/layout/LibraryShell";
+import { EngravedRule } from "@/components/home/HeroEngravings";
 import { CODEX_BRAND } from "@/lib/codex-brand";
 
 export const dynamic = "force-dynamic";
@@ -162,13 +165,16 @@ export default async function StoryPage({ params }: StoryPageProps) {
   const visualStyle = getStoryLandingVisualStyle(story.visuals);
   const textureClass = getStoryTextureClass(story.visuals.textureKey);
 
-  return (
-    <main className={`story-page story-visual-scope ${textureClass} ${styles.landing}`} style={visualStyle} data-story-presentation="default">
+  const institutional = usesArchiveLandingIdentity(story.visuals);
+  const content = (
+    <main className={`story-page story-visual-scope ${textureClass} ${styles.landing}`} style={visualStyle} data-story-presentation="default" data-story-identity={institutional?"archive":"writer"}>
       <div className={styles.container}>
         <div className={styles.topline}><CodexReturnLink variant="reader"/><span className={styles.topmark}>THE CODEX <span aria-hidden="true">/</span> ÍNDICE NARRATIVO</span></div>
         <StoryPresentation story={story}/>
         <StoryChapterIndex story={story}/>
+        {institutional&&<div className={styles.colophon} aria-hidden="true"><EngravedRule className={styles.colophonRule}/><span>THE DARKEST ADVANCE · THE CODEX</span></div>}
       </div>
     </main>
   );
+  return institutional ? <LibraryShell>{content}</LibraryShell> : content;
 }

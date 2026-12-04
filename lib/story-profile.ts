@@ -346,7 +346,7 @@ export function getStoryStatusLabel(status: StoryStatus) {
 
 /** A missing Writer design is not an authored style. Reader defaults remain neutral. */
 export function usesArchiveCardFallback(visuals: StoryVisuals): boolean {
-  return !visuals.cardDesign && ![visuals.accent,visuals.accentSoft,visuals.background,visuals.panel,visuals.text,visuals.muted,visuals.displayFontKey,visuals.bodyFontKey,visuals.ornamentKey,visuals.textureKey].some(Boolean);
+  return !visuals.cardDesign && usesArchiveLandingIdentity(visuals);
 }
 
 /** Catalog-only defaults; explicit Writer colors and neutral reader defaults stay intact. */
@@ -365,4 +365,9 @@ export function getStoryLandingVisualStyle(visuals: StoryVisuals): StoryVisualSt
  if(!resolveSafeHexColor(visuals.accent))style["--story-accent"]="#812638";
  if(!resolveSafeHexColor(visuals.accentSoft))style["--story-accent-soft"]="#c1afb4";
  return style;
+}
+
+/** Card composition and reader width do not define a landing's narrative identity. */
+export function usesArchiveLandingIdentity(visuals: StoryVisuals): boolean {
+ return ![visuals.accent,visuals.accentSoft,visuals.background,visuals.panel,visuals.text,visuals.muted,visuals.displayFontKey,visuals.bodyFontKey,visuals.ornamentKey,visuals.textureKey].some(Boolean);
 }

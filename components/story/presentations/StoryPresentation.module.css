@@ -55,3 +55,30 @@
 .empty h3{font:600 1.2rem var(--story-display-font);color:var(--story-text);}.empty p{font:.9rem/1.55 var(--story-body-font);color:var(--story-muted);margin-top:.3rem;}
 @media(max-width:720px){.heroInner{grid-template-columns:minmax(0,1fr);gap:1.4rem;}.cover,.bookplate{width:min(100%,10rem);}.bookplate span{font-size:4.5rem;}.copy{gap:.65rem;}.topmark{font-size:.57rem;}.chapter{grid-template-columns:2.55rem minmax(0,1fr) auto;gap:.65rem;padding:.75rem;}.chapterNumber{font-size:1.3rem;padding-right:.45rem;}.chapterAction{font-size:0;}.chapterAction span{font-size:1rem;}.empty{align-items:flex-start;}}
 @media(prefers-reduced-motion:reduce){.chapter{transition:none}}
+
+/* An unstyled work is a folio of the institutional archive, not a separate application. */
+.landing[data-story-identity="archive"]:global(.story-page){background:transparent;padding:clamp(1rem,4vw,3rem) clamp(1rem,4vw,3rem) 3rem;}
+.landing[data-story-identity="archive"] .container{max-width:84rem;}
+.landing[data-story-identity="archive"] .topline{border-color:#6d3c45;margin-bottom:1.6rem;}
+.landing[data-story-identity="archive"] .topmark{color:#c1afb4;}
+.landing[data-story-identity="archive"] .hero{--engraving:#a9a5a5;border-color:#74324b;background:radial-gradient(ellipse at 24% 38%,#571021 0%,#350a15 35%,transparent 65%),linear-gradient(125deg,#180710,#2c0b13 58%,#10080f);box-shadow:0 0 0 4px #130910,0 0 0 5px #572038,0 20px 36px #07070a80;}
+.landing[data-story-identity="archive"] .heroShade{background:radial-gradient(ellipse at 50% 42%,transparent 15%,#08040966 100%);}
+.landing[data-story-identity="archive"] .hero:has(.heroImage) .heroShade{background:linear-gradient(90deg,#180710c0,#210a15d9 70%,#10080fe8);}
+.folioPattern{position:absolute;inset:0;background:url("/ornaments/codex-damask.svg") center/164px 196px;opacity:.18;pointer-events:none;mask-image:linear-gradient(90deg,#000,transparent 90%);}
+.landing[data-story-identity="archive"] .heroInner{padding:clamp(2.4rem,5vw,4.5rem);gap:clamp(1.4rem,4vw,3.6rem);}
+.landing[data-story-identity="archive"] .bookplate{background:radial-gradient(ellipse at 50% 40%,#211016,#08080b 76%);border:1px solid #a9a5a5;outline:1px solid #6b323e;outline-offset:4px;box-shadow:0 0 0 6px #10080c,0 16px 30px #080409b0;}
+.landing[data-story-identity="archive"] .bookplate::before{content:"";position:absolute;inset:0;background:url("/ornaments/codex-damask.svg") center/82px 98px;opacity:.13;}
+.landing[data-story-identity="archive"] .plateEngraving{color:#b3afb0;opacity:.75;}
+.landing[data-story-identity="archive"] .copy h1{font-weight:400;font-size:clamp(2.8rem,5.8vw,6rem);text-shadow:0 2px 0 #130910;}
+.landing[data-story-identity="archive"] .meta{color:#d0bcc2;}.landing[data-story-identity="archive"] .status i{background:#d76a79;}
+.folioRule{width:min(100%,24rem);height:auto;color:#aba6a5;margin:.15rem 0;}
+.landing[data-story-identity="archive"] .readAction{background:linear-gradient(135deg,#701c2a,#410d17);border-color:#a9a5a5;}.landing[data-story-identity="archive"] .readAction:hover{background:#8d2535;}
+.landing[data-story-identity="archive"] .index{position:relative;padding:clamp(1.2rem,3vw,2.5rem);border:1px solid #6d3c45;background:radial-gradient(ellipse at top,#301018,#200b12 48%,#14090d);box-shadow:0 0 0 4px #130910,0 0 0 5px #4f263a;}
+.landing[data-story-identity="archive"] .index::before{content:"";position:absolute;inset:6px;border:1px solid #81555c55;pointer-events:none;}
+.indexOrnament,.colophon{display:grid;justify-items:center;color:#aba6a5;}.indexOrnament{margin-bottom:.7rem;}.indexRule,.colophonRule{width:min(100%,26rem);height:auto;}
+.landing[data-story-identity="archive"] .indexHead{border-color:#81555c80;}
+.landing[data-story-identity="archive"] .chapter,.landing[data-story-identity="archive"] .empty{background:linear-gradient(130deg,#101014,#08080b);border-color:#827177;}
+.landing[data-story-identity="archive"] .chapter:hover,.landing[data-story-identity="archive"] .chapter:focus-visible{border-color:#d3c5c9;background:#191218;}
+.landing[data-story-identity="archive"] .chapterNumber{color:#d0c5c9;}.landing[data-story-identity="archive"] .chapterAction span{color:#d76a79;}
+.colophon{gap:.3rem;margin-top:2rem;font:600 .64rem/1.5 Georgia,serif;letter-spacing:.12em;text-align:center;}
+@media(max-width:720px){.landing[data-story-identity="archive"] .heroInner{padding:2.7rem 1.5rem;}.landing[data-story-identity="archive"] .index{padding:1.15rem;}.landing[data-story-identity="archive"] .copy h1{font-size:clamp(2.6rem,10vw,4rem);}}

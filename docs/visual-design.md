@@ -32,3 +32,5 @@ The hero emblem is decorative, not an interactive register. The redundant regist
 
 ## Default story landing
 The default story route uses a scoped editorial cover, architectural bookplate when cover art is absent, actual published metadata, a first-chapter link only when chapters exist, and a compact chapter index or clear empty state. Missing landing palette fields inherit obsidian and oxblood defaults; explicit Writer values remain authoritative. Custom HTML/CSS sandbox and reader tokens are unchanged.
+
+Default folios with no authored visual overrides now share the institutional LibraryShell (navigation, footer, dark wine background), engraved Gothic hero frame, patterned wine field, obsidian bookplate and chapter panels. Writer-authored visual profiles keep their independent shell and palette; card composition alone is not a landing override. Custom HTML/CSS and chapter reader remain isolated.
