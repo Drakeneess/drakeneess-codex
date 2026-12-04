@@ -16,7 +16,7 @@ export function CodexHeroInteractive({storyCount,archiveAvailable}:{storyCount:s
        <div className={styles.heroCopy}>
          <EngravedRule className={styles.titleFlourish}/>
          <p className={styles.eyebrow}>Biblioteca de mundos imposibles</p>
-         <h1 id="codex-title"><span className={styles.titlePrefix}>The Drakeneess</span> <em>Codex</em></h1>
+         <h1 id="codex-title" aria-label="The Darkest Advance — The Codex"><span className={styles.titlePrefix}>The Darkest Advance</span> <em><span className={styles.titleArticle}>The </span>Codex</em></h1>
          <EngravedRule className={styles.titleRule}/>
          <p className={styles.intro}>Un archivo vivo de historias, documentos y universos. Cada obra abre una puerta distinta.</p>
          <div className={styles.actions}><Link className={styles.primary} href="/stories"><span aria-hidden="true">❦</span> Entrar en la biblioteca <span aria-hidden="true">→</span></Link><Link className={styles.textLink} href="/archive">Consultar archivo <span aria-hidden="true">✦</span></Link></div>

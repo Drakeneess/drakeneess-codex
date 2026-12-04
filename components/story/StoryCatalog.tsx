@@ -5,7 +5,7 @@ import type { StorySummary } from "@/lib/stories";
 import type { StoryStatus } from "@/lib/story-profile";
 import { getStoryStatusLabel } from "@/lib/story-profile";
 import "@/styles/components/catalog.css";
-import { StoryCard } from "@/components/story/StoryCard";
+import { ArchiveStoryGrid } from "@/components/story/ArchiveStoryGrid";
 
 type StoryCatalogProps = {
   stories: StorySummary[];
@@ -154,11 +154,7 @@ export function StoryCatalog({ stories }: StoryCatalogProps) {
           </button>
         </div>
       ) : (
-        <div className="story-catalog-grid">
-          {filteredStories.map((story) => (
-            <StoryCard key={story.slug} story={story} />
-          ))}
-        </div>
+        <ArchiveStoryGrid stories={filteredStories} />
       )}
     </div>
   );

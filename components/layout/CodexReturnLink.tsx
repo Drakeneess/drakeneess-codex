@@ -18,7 +18,7 @@ export function CodexReturnLink({ variant, style }: CodexReturnLinkProps) {
       href="/"
       className={className}
       style={style}
-      aria-label="Volver al inicio de The Drakeneess Codex"
+      aria-label="Volver al inicio de The Darkest Advance — The Codex"
     >
       {variant === "floating" ? (
         <>

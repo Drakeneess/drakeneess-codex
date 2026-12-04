@@ -14,3 +14,6 @@ The institutional identity belongs to Codex (obsidian, wine, platinum). A story'
 Wine is the dominant chromatic field; graphite supports depth and platinum defines legibility. The hero uses static damask, symmetric engraved corners, an ornate heraldic register and editorial typography. Ornamentation is isolated in Home.module.css and decorative SVGs, without pointer tracking, continuous animation or filters. Narrative cards, published palettes and story routes remain independent.
 
 The institutional hero uses a dark blackened-wine field (#180710, #300a1c), localized wine highlights (#65132f), antique platinum engravings and a visible damask. Avoid large bright crimson fields and warm gold; retain the ornamental density and readable foreground contrast.
+
+## Institutional continuity and branding
+The public library is named The Darkest Advance — The Codex. The hero, navigation, institutional surfaces, catalog toolbar, archive sections and footer share blackened wine, antique platinum engraving, and dark damask. Story entries have an external institutional frame only; the inner Writer card remains unchanged, including custom grid, colors, typography and artwork. All story pages and readers retain their existing scope.

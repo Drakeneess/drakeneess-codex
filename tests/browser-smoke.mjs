@@ -25,17 +25,17 @@ try{
  browser=await chromium.launch({headless:true});await mkdir("test-results",{recursive:true});
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  const page=await browser.newPage({viewport,reducedMotion:"reduce"});const base="http://127.0.0.1:3100";
- await page.goto(base);await page.getByRole("heading",{name:"The Drakeneess Codex"}).waitFor();await page.screenshot({path:`test-results/home-${viewport.width}.png`,fullPage:true});
+ await page.goto(base);await page.getByRole("heading",{name:"The Darkest Advance — The Codex"}).waitFor();assert.equal(await page.title(),"The Darkest Advance — The Codex");assert.ok(await page.getByRole("link",{name:"The Darkest Advance — The Codex",exact:true}).count());assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));assert.equal(await page.getByRole("link",{name:"Abrir Fixture azul"}).evaluate(e=>getComputedStyle(e).getPropertyValue("--story-bg").trim()),"#102030");await page.getByRole("button",{name:"Abrir registro del archivo"}).click();await page.getByText("Archivo conectado",{exact:true}).waitFor();await page.getByRole("button",{name:"Cerrar registro del archivo"}).click();await page.screenshot({path:`test-results/home-${viewport.width}.png`,fullPage:true});
  await page.getByRole("link",{name:"Historias",exact:true}).click();await page.waitForURL("**/stories");await page.getByRole("heading",{name:"Biblioteca de mundos"}).waitFor();
  await page.getByRole("searchbox").fill("Fixture azul");await page.getByRole("link",{name:"Abrir Fixture personalizada"}).waitFor({state:"hidden"});await page.getByRole("searchbox").fill("");await page.getByRole("link",{name:"Abrir Fixture personalizada"}).waitFor();assert.equal(await page.locator("[data-card-slot=title]").count(),1);
- await page.screenshot({path:`test-results/catalog-${viewport.width}.png`,fullPage:true});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));await page.screenshot({path:`test-results/catalog-${viewport.width}.png`,fullPage:true});
  await page.getByRole("link",{name:"Abrir Fixture azul"}).click();await page.waitForURL("**/stories/fixture");await page.locator(".story-visual-scope").waitFor();
  await page.getByRole("navigation",{name:"Navegación principal"}).waitFor({state:"hidden"});
  assert.equal(await page.locator(".story-visual-scope").evaluate(e=>getComputedStyle(e).getPropertyValue("--story-bg").trim()),"#102030");
  await page.getByRole("link",{name:/Capítulo 1/}).click();await page.locator(".reader-scroll").waitFor();
  const scroll=await page.locator(".reader-scroll").evaluate(e=>{e.scrollTop=400;return {height:e.scrollHeight,client:e.clientHeight,top:e.scrollTop}});assert.ok(scroll.height>scroll.client&&scroll.top>0);
  await page.screenshot({path:`test-results/reader-${viewport.width}.png`});
- await page.getByRole("link",{name:/Volver al inicio/}).click();await page.waitForURL(base+"/");await page.getByRole("heading",{name:"The Drakeneess Codex"}).waitFor();
+ await page.getByRole("link",{name:/Volver al inicio/}).click();await page.waitForURL(base+"/");await page.getByRole("heading",{name:"The Darkest Advance — The Codex"}).waitFor();
  await page.getByRole("link",{name:"Abrir Fixture personalizada"}).click();await page.locator("iframe").waitFor();await page.frameLocator("iframe").getByRole("heading",{name:"Fixture personalizada"}).waitFor();
  assert.equal(await page.getByRole("navigation",{name:"Navegación principal"}).count(),0);
  await page.screenshot({path:`test-results/custom-${viewport.width}.png`});await page.frameLocator("iframe").getByRole("link",{name:/Capítulo uno/}).click();await page.locator(".reader-scroll").waitFor();await page.close();
