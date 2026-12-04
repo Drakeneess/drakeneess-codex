@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { StorySummary } from "@/lib/stories";
 import type { StoryStatus } from "@/lib/story-profile";
 import { getStoryStatusLabel } from "@/lib/story-profile";
+import "@/styles/components/catalog.css";
 import { StoryCard } from "@/components/story/StoryCard";
 
 type StoryCatalogProps = {
@@ -21,6 +22,7 @@ function uniqueSorted(values: string[]) {
 }
 
 export function StoryCatalog({ stories }: StoryCatalogProps) {
+  const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StatusFilter>("all");
   const [genre, setGenre] = useState("all");
   const [tag, setTag] = useState("all");
@@ -44,6 +46,8 @@ export function StoryCatalog({ stories }: StoryCatalogProps) {
   const filteredStories = useMemo(
     () =>
       stories.filter((story) => {
+        const needle=query.trim().toLocaleLowerCase('es');
+        if (needle && ![story.title,story.description,story.profile.authorName,...story.profile.genres,...story.profile.tags].join(' ').toLocaleLowerCase('es').includes(needle)) return false;
         if (status !== "all" && story.profile.status !== status) {
           return false;
         }
@@ -58,12 +62,13 @@ export function StoryCatalog({ stories }: StoryCatalogProps) {
 
         return true;
       }),
-    [stories, status, genre, tag],
+    [stories, status, genre, tag, query],
   );
 
-  const hasFilters = status !== "all" || genre !== "all" || tag !== "all";
+  const hasFilters = query.trim() !== "" || status !== "all" || genre !== "all" || tag !== "all";
 
   function clearFilters() {
+    setQuery("");
     setStatus("all");
     setGenre("all");
     setTag("all");
@@ -72,6 +77,7 @@ export function StoryCatalog({ stories }: StoryCatalogProps) {
   return (
     <div>
       <div className="story-catalog-toolbar">
+        <label className="story-catalog-search"><span>Buscar en la biblioteca</span><input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Título, autor, género, etiqueta…" /></label>
         <div className="story-catalog-filter-grid">
           <label>
             <span>Estado</span>
@@ -128,7 +134,7 @@ export function StoryCatalog({ stories }: StoryCatalogProps) {
         </div>
 
         <div className="story-catalog-toolbar-meta">
-          <span>
+          <span aria-live="polite">
             {filteredStories.length} de {stories.length} obras
           </span>
 
