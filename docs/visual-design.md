@@ -37,3 +37,6 @@ Default folios with no authored visual overrides now share the institutional Lib
 
 ## Chapter reader
 Default unstyled chapters use obsidian manuscript surfaces, a restrained oxblood rail, engraved dividers and serif body typography. Authored fonts and palette values remain authoritative; custom readers retain their colors. Reading width is bounded to 55/68/82ch according to Writer's narrow/standard/wide settings and the existing maximum widths. The bounded scroll region stays keyboard accessible; mobile navigation is compact and no global navbar/footer is injected. No narrative content or MDX parsing changes.
+
+## Writer Reader Design
+Chapter endpoint returns optional effective ReaderDesign only. Structured controls override palette, body font, typography, line width, rail, ornament and drop cap. Custom reader HTML/CSS runs in an isolated no-script iframe, with React portal of the original safe RemoteMdx tree into a single required content slot. Standard reading remains available via an external toggle, including while loading or on missing mount. No manuscript or landing CSS is shared with the custom frame. No site-global overrides.

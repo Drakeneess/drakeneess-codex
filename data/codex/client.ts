@@ -338,5 +338,6 @@ export async function getChapterBySlug(
   return {
     story: payload.story,
     chapter: payload.chapter,
+    readerDesign: payload.readerDesign,
   };
 }
