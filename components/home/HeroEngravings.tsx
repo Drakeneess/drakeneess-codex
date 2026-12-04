@@ -44,8 +44,6 @@ export function HeraldicEngraving(){
  <path d="M220 141Q175 161 131 167L139 280Q150 336 220 380Q290 336 301 280L309 167Q265 161 220 141Z" stroke="currentColor" strokeWidth=".65"/>
  <path d="M130 187H310M146 321H294M220 148L225 160L220 172L215 160Z M220 343L225 355L220 367L215 355Z" stroke="currentColor" strokeOpacity=".6"/>
  <g stroke="currentColor" strokeWidth=".7" opacity=".35"><path d="M151 202V308M157 197V313M163 191V319M289 202V308M283 197V313M277 191V319"/></g>
- <path d="M93 396H347L358 412L347 434H93L82 412Z" fill="#16080f" stroke="#a19ba0" strokeWidth="1.25"/>
- <path d="M100 402H340L347 412L340 428H100L93 412Z" stroke="#69616a"/>
- <path d="M70 445H370M110 450H330M220 455L227 465L220 475L213 465Z" stroke="currentColor" strokeOpacity=".7"/>
+ <path d="M70 425H370M110 431H330M220 440L227 452L220 464L213 452Z" stroke="currentColor" strokeOpacity=".7"/>
  </svg>;
 }

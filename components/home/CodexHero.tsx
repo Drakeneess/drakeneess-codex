@@ -1,12 +1,9 @@
-"use client";
 import Link from "next/link";
-import {useState} from "react";
 import { CodexSeal } from "@/components/layout/CodexSeal";
 import { EngravedRule, HeroEngravings, HeraldicEngraving } from "./HeroEngravings";
 import styles from "./Home.module.css";
 
-export function CodexHeroInteractive({storyCount,archiveAvailable}:{storyCount:string;archiveAvailable:boolean}){
- const [open,setOpen]=useState(false);
+export function CodexHero({storyCount}:{storyCount:string}){
  return <section className={styles.hero} aria-labelledby="codex-title">
    <div className={styles.damask} aria-hidden="true"/>
    <HeroEngravings/>
@@ -22,13 +19,11 @@ export function CodexHeroInteractive({storyCount,archiveAvailable}:{storyCount:s
          <div className={styles.actions}><Link className={styles.primary} href="/stories">Entrar en la biblioteca <span aria-hidden="true">→</span></Link><Link className={styles.textLink} href="/archive">Consultar archivo <span aria-hidden="true">→</span></Link></div>
        </div>
        <div className={styles.sealStage}>
-         <button type="button" className={styles.seal} aria-label={open?"Cerrar registro del archivo":"Abrir registro del archivo"} aria-expanded={open} aria-controls="archive-register" onClick={()=>setOpen(v=>!v)}>
+         <div className={styles.seal} aria-hidden="true" data-codex-emblem="">
            <HeraldicEngraving/>
            <CodexSeal className={styles.mark} variant="ceremonial"/>
            <span className={styles.sealMotto}>ARCHIVUM</span>
-           <span className={styles.sealCaption}>{open?"Cerrar registro":"Abrir registro"}</span>
-         </button>
-         <div id="archive-register" className={styles.register} hidden={!open}><span>{archiveAvailable?"Archivo conectado":"Archivo no disponible"}</span><span>{storyCount} obras registradas</span></div>
+         </div>
        </div>
      </div>
      <div className={styles.masthead}><span>ÍNDICE / COLECCIÓN PÚBLICA</span><span className={styles.editionMark} aria-hidden="true">Ⅰ</span><span>{storyCount} OBRAS</span></div>
