@@ -29,3 +29,6 @@ Undesigned story cards use a compact institutional oxblood bookplate with actual
 Card contrast refinement: black obsidian surfaces, neutral silver edge highlights, and restrained oxblood spine marks contrast against the surrounding wine library. Unspecified Writer card surface colors inherit dark catalog-only defaults; explicit author colors and reader defaults remain unchanged.
 
 The hero emblem is decorative, not an interactive register. The redundant register button, plaque and client state are removed; the archive and library links remain functional and the count remains visible in the masthead.
+
+## Default story landing
+The default story route uses a scoped editorial cover, architectural bookplate when cover art is absent, actual published metadata, a first-chapter link only when chapters exist, and a compact chapter index or clear empty state. Missing landing palette fields inherit obsidian and oxblood defaults; explicit Writer values remain authoritative. Custom HTML/CSS sandbox and reader tokens are unchanged.

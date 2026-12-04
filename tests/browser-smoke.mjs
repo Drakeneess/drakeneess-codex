@@ -14,6 +14,7 @@ const chapter={slug:"one",title:"Capítulo uno",order:1,publishedAt:date,updated
 const api=createServer((req,res)=>{let data;const path=req.url;
 if(path==="/api/public/stories")data={stories:[story,other,bare]};
 else if(path==="/api/public/stories/fixture")data={story:{...story,chapters:[chapter]}};
+else if(path==="/api/public/stories/bare")data={story:{...bare,chapters:[]}};
 else if(path==="/api/public/stories/custom")data={story:{...other,chapters:[chapter],layout:{mode:"custom",html:"<main><h1>{{story.title}}</h1>{{chapters}}</main>",css:"body { background:#351421; color:white; }"}}};
 else if(path==="/api/public/stories/fixture/chapters/one"||path==="/api/public/stories/custom/chapters/one")data={story:path.includes("/custom/")?other:story,chapter:{...chapter,content:"# Capítulo uno\n\n"+Array.from({length:160},(_,i)=>"Párrafo "+i+" de lectura.").join("\n\n")}};
 else {res.writeHead(404);res.end("{}");return}
@@ -30,10 +31,10 @@ try{
  await page.getByRole("link",{name:"Historias",exact:true}).click();await page.waitForURL("**/stories");await page.getByRole("heading",{name:"Biblioteca de mundos"}).waitFor();
  await page.getByRole("searchbox").fill("Fixture azul");await page.getByRole("link",{name:"Abrir Fixture personalizada"}).waitFor({state:"hidden"});await page.getByRole("searchbox").fill("");await page.getByRole("link",{name:"Abrir Fixture personalizada"}).waitFor();assert.equal(await page.locator("[data-card-slot=title]").count(),1);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));await page.screenshot({path:`test-results/catalog-${viewport.width}.png`,fullPage:true});
- await page.getByRole("link",{name:"Abrir Fixture azul"}).click();await page.waitForURL("**/stories/fixture");await page.locator(".story-visual-scope").waitFor();
+ await page.getByRole("link",{name:"Abrir Fixture sin diseño"}).click();await page.waitForURL("**/stories/bare");await page.getByRole("heading",{name:"Fixture sin diseño",exact:true}).waitFor();assert.ok(await page.locator("[data-chapter-empty]").isVisible());assert.equal(await page.getByRole("link",{name:/Comenzar lectura/}).count(),0);assert.equal(await page.locator("[data-story-presentation=default]").evaluate(e=>getComputedStyle(e).getPropertyValue("--story-bg").trim()),"#08080b");assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));await page.screenshot({path:`test-results/default-empty-${viewport.width}.png`,fullPage:true});await page.goto(base+"/stories");await page.getByRole("link",{name:"Abrir Fixture azul"}).click();await page.waitForURL("**/stories/fixture");await page.locator(".story-visual-scope").waitFor();
  await page.getByRole("navigation",{name:"Navegación principal"}).waitFor({state:"hidden"});
  assert.equal(await page.locator(".story-visual-scope").evaluate(e=>getComputedStyle(e).getPropertyValue("--story-bg").trim()),"#102030");
- await page.getByRole("link",{name:/Capítulo 1/}).click();await page.locator(".reader-scroll").waitFor();assert.ok(await page.locator(".reader-codex-sigil [data-codex-rune=mini]").isVisible());
+ assert.ok(await page.getByRole("link",{name:/Comenzar lectura/}).isVisible());assert.ok(await page.locator("[data-chapter-entry]").isVisible());await page.screenshot({path:`test-results/default-story-${viewport.width}.png`,fullPage:true});await page.getByRole("link",{name:/Capítulo 1/}).click();await page.locator(".reader-scroll").waitFor();assert.ok(await page.locator(".reader-codex-sigil [data-codex-rune=mini]").isVisible());
  const scroll=await page.locator(".reader-scroll").evaluate(e=>{e.scrollTop=400;return {height:e.scrollHeight,client:e.clientHeight,top:e.scrollTop}});assert.ok(scroll.height>scroll.client&&scroll.top>0);
  await page.screenshot({path:`test-results/reader-${viewport.width}.png`});
  await page.getByRole("link",{name:/Volver al inicio/}).click();await page.waitForURL(base+"/");await page.getByRole("heading",{name:"The Darkest Advance — The Codex"}).waitFor();

@@ -356,3 +356,13 @@ export function getStoryCardVisualStyle(visuals: StoryVisuals): StoryVisualStyle
   if (!resolveSafeHexColor(visuals.panel)) style["--story-panel"] = "#101014";
   return style;
 }
+
+/** Default landing only. A story's explicit palette always overrides these institutional defaults. */
+export function getStoryLandingVisualStyle(visuals: StoryVisuals): StoryVisualStyle {
+ const style=getStoryVisualStyle(visuals);
+ if(!resolveSafeHexColor(visuals.background))style["--story-bg"]="#08080b";
+ if(!resolveSafeHexColor(visuals.panel))style["--story-panel"]="#101014";
+ if(!resolveSafeHexColor(visuals.accent))style["--story-accent"]="#812638";
+ if(!resolveSafeHexColor(visuals.accentSoft))style["--story-accent-soft"]="#c1afb4";
+ return style;
+}
